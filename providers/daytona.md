@@ -1,9 +1,9 @@
 # Daytona Sandbox Pricing
 
-Daytona provides container (default) and VM sandboxes for AI agents. Compute is billed per second on reserved vCPU, memory and disk, with no plan fee; usage limits rise with account top-ups.
+Daytona provides container (default), VM, GPU and macOS sandboxes for AI agents. Compute is billed per second on reserved vCPU, memory and disk, with no plan fee; usage limits rise with account top-ups.
 
 <!-- BEGIN GENERATED: provider:daytona -->
-Last verified: **2026-10-16** · Official pricing: <https://www.daytona.io/pricing>
+Last verified: **2026-11-30** · Official pricing: <https://www.daytona.io/pricing>
 
 ## At a glance
 
@@ -16,8 +16,8 @@ Last verified: **2026-10-16** · Official pricing: <https://www.daytona.io/prici
 | 2 vCPU + 4 GiB sandbox, 1 hour (CPU 25% busy) | $0.1656 |
 | Storage | First 5 GiB free, then $0.000108/GiB-hr (~$0.08/GiB-mo) |
 | Egress | Not published (restricted on Tier 1-2) |
-| GPU | Preemptible: H100 $2.27/hr, H200 $2.61/hr, B200 $3.59/hr; on-demand: H100 $3.95/hr |
-| Idle billing | Auto-stops after 15 min idle (default); stopped = disk only |
+| GPU | Preemptible: H100 $2.47/hr, H200 $2.87/hr, B200 $4.30/hr; on-demand: H100 $4.29/hr, H200 $4.99/hr, B200 $7.49/hr (others listed) |
+| Idle billing | Auto-stops after 15 min without API/SDK activity (default), even if processes are running; stopped = disk only |
 | Max session | No limit (auto-stop default 15 min; 0 = never) |
 | Free tier / credits | $200 free compute credit |
 | Paid entry | No plan fee; limits rise with top-ups |
@@ -55,6 +55,8 @@ Last verified: **2026-10-16** · Official pricing: <https://www.daytona.io/prici
 - Egress pricing not published.
 - Tier 1 memory pool is listed as both 10 GiB and 20 GiB on the limits page.
 - Tier limits are a shared pool across all running sandboxes.
+- Free credit is not available for GPU sandboxes; spot GPU sandboxes require Tier 2 or higher.
+- The pricing page does not say whether the 5 free GiB of storage are per sandbox or per organisation; this comparison applies them per sandbox.
 
 ## Sources
 
@@ -63,6 +65,7 @@ Last verified: **2026-10-16** · Official pricing: <https://www.daytona.io/prici
 - <https://www.daytona.io/docs/en/limits>
 - <https://www.daytona.io/docs/en/sandboxes>
 - <https://www.daytona.io/docs/en/isolation>
+- <https://www.daytona.io/docs/en/network-limits>
 <!-- END GENERATED: provider:daytona -->
 
 [← Back to the comparison](../README.md)

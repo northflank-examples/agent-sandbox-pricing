@@ -4,7 +4,7 @@ AI sandbox providers use four different billing models. Comparing headline "per 
 
 ## 1. Allocated resources
 
-**Providers:** Northflank, E2B, Daytona, Runloop
+**Providers:** Northflank, E2B, Daytona
 
 You pay for the vCPU and memory **reserved** for the sandbox, every second it runs, whether or not the CPU is doing anything. Think of it like renting a machine by the second: the meter runs on its size, not on how hard it works.
 
@@ -14,26 +14,24 @@ cost per hour = vCPU × CPU rate + GiB × memory rate (+ disk, where metered)
 
 - **Predictable:** the cost depends only on size and runtime.
 - **Pays for idle:** an agent waiting 30 seconds for an LLM response pays for 30 seconds of full CPU and RAM. To avoid that, pause or stop the sandbox:
-  - Daytona auto-stops after 15 idle minutes by default.
+  - Daytona auto-stops after 15 minutes without API/SDK activity by default.
   - E2B can auto-pause on timeout.
-  - Runloop has an opt-in idle suspend.
   - Northflank supports pausing through its API, which stops compute charges.
-  - Runloop's suspend/resume is a Pro plan feature.
-- **Fixed sizes on some providers.** Northflank cloud sells fixed plans (e.g. 1 vCPU / 4 GB, 2 vCPU / 4 GB), so you pay for the smallest plan that fits. Runloop offers presets plus custom sizes.
-- **Low rates offset idle time.** Northflank's rates are low enough that a fully allocated sandbox still costs less than most active-CPU options unless utilisation is very low (see the [sensitivity table](pricing-comparison.md#how-cpu-utilisation-changes-the-price)).
+- **Fixed sizes on some providers.** Northflank cloud sells fixed plans (e.g. 1 vCPU / 2 GB, 2 vCPU / 4 GB), so you pay for the smallest listed plan that fits (custom plans on request).
+- **Low rates offset idle time.** Northflank's rates are low enough that a fully allocated sandbox still costs less than most active-CPU options unless utilisation is low (below about 20% against Cloudflare at 2 vCPU / 4 GiB; see the [sensitivity table](pricing-comparison.md#how-cpu-utilisation-changes-the-price)).
 
 ## 2. max(request, usage)
 
 **Provider:** Modal
 
-You set a CPU and memory **request** (a guaranteed minimum), and the sandbox can burst above it when the host has spare capacity. Modal bills "whichever is higher: your resource request or your actual usage".
+You set a CPU and memory **request** (a guaranteed minimum), and the sandbox can burst above it when the host has spare capacity. Modal bills "whichever is higher: your request or actual usage".
 
 ```
 cost per hour = max(requested cores, used cores) × CPU rate + max(requested GiB, used GiB) × memory rate
 ```
 
 - If you request what you need, this behaves exactly like **allocated** billing, and this comparison prices it that way.
-- Modal recommends requesting around p50–75 of observed CPU use and letting bursts cover the peaks. That can lower costs compared with the figures here, at the risk of being throttled when the host is busy.
+- Modal now advises that "most workloads don't need to set a resource request for their Sandboxes": with the default 0.125-core / 128 MiB reservation you pay only for active use, which can cost much less than the figures here, at the risk of eviction when the host is busy.
 - CPU is quoted per *physical core*, which Modal defines as 2 vCPU.
 
 ## 3. Active CPU + provisioned memory
@@ -48,7 +46,7 @@ cost per hour = vCPU × CPU rate × utilisation + GiB × memory rate
 
 - **Suits agent loops** that spend most of their time waiting on model responses.
 - **Higher CPU rates** (Vercel $0.128, Cloudflare $0.072 per vCPU-hour) mean busy workloads such as builds, tests and data processing cost more than on allocated-resource providers.
-- **Fixed memory ratios** apply: Vercel includes 2 GB per vCPU, and Cloudflare needs at least 3 GiB per vCPU.
+- **Fixed memory ratio on Vercel:** each vCPU includes 2 GB of memory. Cloudflare publishes no ratio for Sandbox's custom instance types.
 
 ## 4. Actual usage
 

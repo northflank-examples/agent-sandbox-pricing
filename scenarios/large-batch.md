@@ -20,20 +20,19 @@ Compute plus disk while running, at list price. Excludes free credits, plan fees
 | Provider | Billed size | Per sandbox-hour | Compute total | Cheapest plan that fits |
 | --- | --- | --- | --- | --- |
 | [Northflank](../providers/northflank.md) | 2 vCPU / 4 GiB | $0.0667 | $133.32 | Pay-as-you-go (no plan fee) |
-| [Cloudflare Sandbox](../providers/cloudflare.md) | **2 vCPU / 6 GiB** | $0.1285 | $257.04 | Enterprise (custom limits) |
+| [Cloudflare Sandbox](../providers/cloudflare.md) | 2 vCPU / 4 GiB | $0.1105 | $221.04 | Workers Paid ($5/mo) |
 | [Sprites (Fly.io)](../providers/sprites.md) | 2 vCPU / 4 GiB (used) | $0.1328 | $265.66 | Pay-as-you-go (no plan fee) ⚠ limits not published |
-| [E2B](../providers/e2b.md) | 2 vCPU / 4 GiB | $0.1656 | $331.20 | Pro + 1,000 concurrency ($1,150/mo) |
+| [E2B](../providers/e2b.md) | 2 vCPU / 4 GiB | $0.1656 | $331.20 | Pro++ ($1,150/mo) |
 | [Daytona](../providers/daytona.md) | 2 vCPU / 4 GiB | $0.1661 | $332.28 | Enterprise (custom; BYOC) |
 | [Vercel Sandbox](../providers/vercel.md) | 2 vCPU / 4 GiB | $0.2128 | $425.60 | Pro ($20/mo) |
 | [Modal](../providers/modal.md) | 2 vCPU / 4 GiB | $0.2380 | $475.92 | Team ($250/mo) |
-| [Runloop](../providers/runloop.md) (shutting down) | 2 vCPU / 4 GiB | $0.3202 | $640.45 | Basic (no plan fee) ⚠ limits not published |
 <!-- END GENERATED: scenario:large-batch -->
 
 ⚠ = a plan limit isn't published, or the workload exceeds the plan's session limit.
 
 ## Notes
 
-- At this concurrency, **plan limits dominate**. E2B needs its $1,150/mo concurrency add-on. Daytona's top tier allows 500 vCPU (this needs 2,000), and so does Cloudflare's account limit (1,500 vCPU), so both require enterprise arrangements.
+- At this concurrency, **plan limits dominate**. E2B needs its $1,150/mo concurrency add-on. Daytona's top tier allows 500 vCPU (this needs 2,000), so it requires an enterprise arrangement. Cloudflare's default account limit (15,000 vCPU) covers it.
 - Utilisation is assumed at 50% because eval workloads run tests and builds.
 
 Reproduce or change the assumptions in the [web estimator](https://p01--sandbox-pricing-estimator--wdgpv6bn4jz8.code.run?count=1000&duration=2&unit=60&cpu_utilisation=50&concurrency=1000), or locally:

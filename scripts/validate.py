@@ -25,26 +25,21 @@ def case(pid: str, desc: str, w: Workload, published: float, tol: float = 0.0006
 
 
 # Northflank: fixed compute plans, hourly price as listed. https://northflank.com/pricing
+# (all plans, including nf-compute-20 at $5.40/mo = $0.0075/hr: https://api.northflank.com/v1/plans)
 for name, vcpu, mem, hr in [
-    ("nf-compute-10", 0.1, 0.25, 0.0038), ("nf-compute-100-1", 1, 1, 0.0250), ("nf-compute-100-4", 1, 4, 0.0500),
+    ("nf-compute-10", 0.1, 0.25, 0.0038), ("nf-compute-20", 0.2, 0.5, 0.0075), ("nf-compute-50", 0.5, 1, 0.01667), ("nf-compute-100-2", 1, 2, 0.03333),
+    ("nf-compute-100-1", 1, 1, 0.0250), ("nf-compute-100-4", 1, 4, 0.0500),
     ("nf-compute-200", 2, 4, 0.0667), ("nf-compute-200-8", 2, 8, 0.1000), ("nf-compute-400", 4, 8, 0.1333),
     ("nf-compute-200-16", 2, 16, 0.1667), ("nf-compute-400-16", 4, 16, 0.2000), ("nf-compute-800-8", 8, 8, 0.2000),
     ("nf-compute-800-16", 8, 16, 0.2667), ("nf-compute-800-24", 8, 24, 0.3333), ("nf-compute-800-32", 8, 32, 0.4000),
     ("nf-compute-1200-24", 12, 24, 0.4000), ("nf-compute-800-40", 8, 40, 0.4667), ("nf-compute-1600-32", 16, 32, 0.5333),
-    ("nf-compute-2000-40", 20, 40, 0.6667), ("nf-compute-32-128", 32, 128, 1.6000), ("nf-compute-32-488", 32, 488, 4.6000),
+    ("nf-compute-2000-40", 20, 40, 0.6667), ("nf-compute-32-131072", 32, 128, 1.6000), ("nf-compute-32-488", 32, 488, 4.6000),
 ]:
     case("northflank", f"plan {name} per hour", Workload(1, 60, vcpu, mem), hr, 0.0016)
 
 # E2B: usage calculator example "100 sandboxes x 10 hrs = 1,000 hrs ... Usage Cost $166"
 # at the default 2 vCPU / 4 GiB size. https://e2b.dev/pricing
 case("e2b", "calculator: 1,000 sandbox-hours at default size", Workload(100, 600, 2, 4), 166, 0.5)
-
-# Runloop: size table (CPU / memory / disk, $/hour). https://docs.runloop.ai/docs/devboxes/configuration/sizes
-for name, vcpu, mem, disk, hr in [
-    ("X_SMALL", 0.5, 1, 4, 0.0806), ("SMALL", 1, 2, 4, 0.1598), ("MEDIUM", 2, 4, 8, 0.3195),
-    ("LARGE", 2, 8, 16, 0.4231), ("X_LARGE", 4, 16, 16, 0.8407), ("XX_LARGE", 8, 32, 16, 1.6760),
-]:
-    case("runloop", f"size {name} per hour", Workload(1, 60, vcpu, mem, disk), hr)
 
 # Vercel: "Example calculations" table, 10% CPU utilisation, iad1.
 # https://vercel.com/docs/vercel-sandbox/pricing

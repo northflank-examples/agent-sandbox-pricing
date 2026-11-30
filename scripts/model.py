@@ -177,4 +177,4 @@ def pick_tier(p: dict, w: Workload) -> str:
         return warn(label(t), None if p["platform"].get("limits_published", True) else "limits not published")
     # Nothing fits the session length: take the longest-session plan (cheapest on ties).
     t = min(candidates, key=lambda t: (-(_limit(t["max_session_hours"]) or 0), t["monthly_fee"]))
-    return warn(label(t), f"max session {t['max_session_hours']:g} h; restart or {p['plans'].get('custom_tier', 'contact sales')}")
+    return warn(label(t), f"max session {t['max_session_hours']:g} h; {p['plans'].get('session_fallback') or 'restart or ' + p['plans'].get('custom_tier', 'contact sales')}")
