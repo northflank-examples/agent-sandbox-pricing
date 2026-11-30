@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "last_updated": "2026-10-16",
+  "last_updated": "2026-11-30",
   "currency": "USD",
   "notes": [
     "All rates are list prices for the default/US region, taken from official vendor pages on the date in each provider's last_verified field.",
@@ -15,7 +15,7 @@
       "maintainer_disclosure": true,
       "website": "https://northflank.com/product/sandboxes",
       "pricing_url": "https://northflank.com/pricing",
-      "last_verified": "2026-10-16",
+      "last_verified": "2026-11-30",
       "billing": {
         "granularity": "per second",
         "minimum_billed_seconds": null,
@@ -32,7 +32,9 @@
         "raw_quotes": [
           "CPU $ 0.01667 / vCPU / hour",
           "Memory $ 0.00833 / GB / hour",
-          "nf-compute-200 vCPU 2 dedicated Memory 4096 MB Price $ 48.00 /month ($ 0.0667 /hr)",
+          "nf-compute-50 Recommended for dev 0.5 vCPU · 1 GB 0.5 vCPU 1 GB $0.01667 $12.00",
+          "nf-compute-100-2 Most popular 1 vCPU · 2 GB 1 vCPU 2 GB $0.03333 $24.00",
+          "nf-compute-200 Production 2 vCPU · 4 GB 2 vCPU 4 GB $0.06667 $48.00",
           "Northflank cloud bills compute per second of runtime",
           "Ephemeral storage is included in the compute charge"
         ],
@@ -43,9 +45,24 @@
             "memory_gib": 0.25
           },
           {
+            "name": "nf-compute-20",
+            "vcpu": 0.2,
+            "memory_gib": 0.5
+          },
+          {
+            "name": "nf-compute-50",
+            "vcpu": 0.5,
+            "memory_gib": 1
+          },
+          {
             "name": "nf-compute-100-1",
             "vcpu": 1,
             "memory_gib": 1
+          },
+          {
+            "name": "nf-compute-100-2",
+            "vcpu": 1,
+            "memory_gib": 2
           },
           {
             "name": "nf-compute-100-4",
@@ -118,7 +135,7 @@
             "memory_gib": 40
           },
           {
-            "name": "nf-compute-32-128",
+            "name": "nf-compute-32-131072",
             "vcpu": 32,
             "memory_gib": 128
           },
@@ -128,20 +145,20 @@
             "memory_gib": 488
           }
         ],
-        "fixed_sizes_note": "Northflank cloud sells fixed plans (nf-compute-*); custom sizes are available on BYOC. The cheapest plan that fits is billed."
+        "fixed_sizes_note": "Northflank cloud lists fixed plans (nf-compute-*); the cheapest listed plan that fits is billed. Custom plans are available on request, and BYOC is not limited to these plans."
       },
       "storage": {
-        "summary": "Ephemeral disk included; SSD volumes $0.15/GB-mo",
-        "persistent_per_gb_month": 0.15,
+        "summary": "Ephemeral disk included; NVMe persistent disk $0.11657/GiB-mo",
+        "persistent_per_gb_month": 0.11657,
         "snapshot_per_gb_month": null
       },
       "network": {
         "egress": "$0.06/GB",
         "egress_per_gb": 0.06
       },
-      "gpu": "L4 $0.80/hr, A100 80GB $1.76/hr, H100 $2.74/hr, RTX PRO 6000 $3.00/hr (GPU plans include CPU and RAM)",
+      "gpu": "L4 $0.80/hr, A100 40GB $1.42/hr, A100 80GB $1.76/hr, H100 $2.74/hr, RTX PRO 6000 $3.00/hr, H200 $3.14/hr, B200 $5.87/hr (GPU plans include CPU and RAM)",
       "plans": {
-        "free": "Free tier: 2 services, 1 database, 2 cron jobs",
+        "free": "Sandbox plan: 2 services, 2 jobs, 1 database; up to $20/mo of resources on Northflank Cloud",
         "paid_entry": "Pay-as-you-go, no plan fee",
         "tiers": [
           {
@@ -152,11 +169,11 @@
             "max_session_hours": "unlimited"
           }
         ],
-        "custom_tier": "Enterprise (custom pricing for high-scale or custom deployments)"
+        "custom_tier": "Enterprise (custom platform fee, usage, support and SLA)"
       },
       "platform": {
-        "isolation": "microVM (Kata Containers) for CPU sandboxes; gVisor for GPU sandboxes",
-        "byoc": "Yes: AWS, GCP, Azure, Oracle, CoreWeave, Civo, or your own Kubernetes cluster ($0.02083/vCPU-hr management fee, $0 memory; cloud costs separate)",
+        "isolation": "microVM (Cloud Hypervisor) for CPU sandboxes; gVisor for GPU sandboxes",
+        "byoc": "Yes: AWS, GCP, Azure, Oracle, CoreWeave, Nebius, Civo, or your own Kubernetes cluster ($0.02083/vCPU-hr management fee, $0 memory; cloud costs separate)",
         "max_session": "No limit",
         "limits_published": true,
         "concurrency": "No limit"
@@ -164,11 +181,15 @@
       "sources": [
         "https://northflank.com/pricing",
         "https://northflank.com/product/sandboxes",
-        "https://northflank.com/docs/v1/application/sandboxes/sandboxes-on-northflank-cloud"
+        "https://northflank.com/docs/v1/application/sandboxes/sandboxes-on-northflank-cloud",
+        "https://northflank.com/docs/v1/application/billing/resource-plans-and-quotas",
+        "https://api.northflank.com/v1/plans"
       ],
       "open_questions": [
-        "Northflank cloud uses fixed compute plans; custom sizes are available on BYOC.",
-        "BYOC is billed as a management fee on top of your own cloud bill: $0.02083/vCPU-hour, $0.00/GB-hour memory, $0.00139/GB vRAM-hour for GPUs. Enterprise pricing may apply for high-scale or custom deployments."
+        "Northflank cloud lists fixed compute plans (\"Custom plans available\"); BYOC is not limited to these plans.",
+        "BYOC is billed as a management fee on top of your own cloud bill: $0.02083/vCPU-hour, $0.00/GB-hour memory, $1.00/GB VRAM/month for GPUs (~$0.00139/GB-hour). Enterprise pricing may apply for high-scale or custom deployments.",
+        "The pricing page lists 21 plans and shows five prices without expanding the table; every plan's price is published by the public plans API (api.northflank.com/v1/plans). nf-compute-200-4 duplicates nf-compute-200's size and price.",
+        "H200 and B200 GPUs are listed only in 8-GPU configurations."
       ],
       "byoc_pricing": {
         "source": "https://northflank.com/pricing (Bring your own cloud tab)",
@@ -176,9 +197,11 @@
         "memory_per_gb_hour": 0.0,
         "gpu_per_gb_vram_hour": 0.00139,
         "notes": [
+          "GPU fee is published as $1.00 / GB VRAM / month; gpu_per_gb_vram_hour is that divided by 720 hours.",
           "Cloud provider costs are separate (paid directly to your cloud).",
           "Enterprise pricing may apply for high-scale or custom deployments."
-        ]
+        ],
+        "gpu_per_gb_vram_month": 1.0
       }
     },
     {
@@ -186,7 +209,7 @@
       "name": "E2B",
       "website": "https://e2b.dev",
       "pricing_url": "https://e2b.dev/pricing",
-      "last_verified": "2026-10-16",
+      "last_verified": "2026-11-30",
       "billing": {
         "granularity": "per second",
         "minimum_billed_seconds": null,
@@ -201,9 +224,10 @@
         "min_memory_gib_per_vcpu": null,
         "per_sandbox_fee": 0,
         "raw_quotes": [
-          "vCPUs 1 Hobby / Pro $0.000014/s",
-          "Memory (GiB) 1 Hobby / Pro $0.0000045/s",
-          "You pay per second for compute resources while your sandbox is running"
+          "1 | Hobby / Pro | $0.000014/s",
+          "Memory (GiB) | Plan | Costs | 1 | Hobby / Pro | $0.0000045/s",
+          "You pay per second for compute resources while your sandbox is running.",
+          "Example: | 100 sandboxes × 10 hrs = 1,000 hrs ... Usage Cost | $166"
         ]
       },
       "storage": {
@@ -217,13 +241,13 @@
       },
       "gpu": "Not listed",
       "plans": {
-        "free": "Hobby: one-time $100 credit, 1 h sessions, 20 concurrent",
+        "free": "Hobby: one-time $100 credit, 1 h sessions, 10 concurrent",
         "paid_entry": "Pro $150/mo + usage",
         "tiers": [
           {
             "name": "Hobby",
             "monthly_fee": 0,
-            "max_concurrent_sandboxes": 20,
+            "max_concurrent_sandboxes": 10,
             "max_concurrent_vcpu": null,
             "max_session_hours": 1,
             "max_sandbox_vcpu": 8,
@@ -238,21 +262,21 @@
             "max_session_hours": 24
           },
           {
-            "name": "Pro + 500 concurrency",
+            "name": "Pro+",
             "monthly_fee": 650,
             "max_concurrent_sandboxes": 600,
             "max_concurrent_vcpu": null,
             "max_session_hours": 24
           },
           {
-            "name": "Pro + 1,000 concurrency",
+            "name": "Pro++",
             "monthly_fee": 1150,
             "max_concurrent_sandboxes": 1100,
             "max_concurrent_vcpu": null,
             "max_session_hours": 24
           }
         ],
-        "custom_tier": "Enterprise ($3,000/mo minimum; multi-day sessions, BYOC)"
+        "custom_tier": "Enterprise ($2,000/mo minimum commit, 500 concurrent included; multi-day sessions, BYOC)"
       },
       "platform": {
         "isolation": "Firecracker microVM",
@@ -262,14 +286,14 @@
       },
       "sources": [
         "https://e2b.dev/pricing",
-        "https://e2b.dev/docs/billing",
-        "https://e2b.dev/docs/sandbox/persistence",
-        "https://e2b.dev/docs/byoc",
-        "https://github.com/e2b-dev/infra"
+        "https://docs.e2b.dev/billing",
+        "https://docs.e2b.dev/sandbox/persistence",
+        "https://docs.e2b.dev/byoc",
+        "https://github.com/e2b-dev/runtime"
       ],
       "open_questions": [
         "Default RAM: the pricing page marks 4 GiB as default; the billing docs say '2 vCPU, 512 MiB RAM'.",
-        "Hobby uses the default sandbox size; custom CPU/RAM requires Pro.",
+        "Hobby sizing: the pricing page's Hobby card says \"Default sandbox CPU and RAM\" (custom CPU/RAM is listed under Pro), while the billing docs give Hobby a max of 8 vCPU / 8 GiB / 10 GiB disk. This comparison applies the billing-docs limits.",
         "Egress pricing and paused-sandbox storage pricing are not published."
       ]
     },
@@ -278,11 +302,11 @@
       "name": "Daytona",
       "website": "https://www.daytona.io",
       "pricing_url": "https://www.daytona.io/pricing",
-      "last_verified": "2026-10-16",
+      "last_verified": "2026-11-30",
       "billing": {
         "granularity": "per second",
         "minimum_billed_seconds": null,
-        "idle": "Auto-stops after 15 min idle (default); stopped = disk only"
+        "idle": "Auto-stops after 15 min without API/SDK activity (default), even if processes are running; stopped = disk only"
       },
       "compute": {
         "model": "allocated",
@@ -316,7 +340,7 @@
         "egress": "Not published (restricted on Tier 1-2)",
         "egress_per_gb": null
       },
-      "gpu": "Preemptible: H100 $2.27/hr, H200 $2.61/hr, B200 $3.59/hr; on-demand: H100 $3.95/hr",
+      "gpu": "Preemptible: H100 $2.47/hr, H200 $2.87/hr, B200 $4.30/hr; on-demand: H100 $4.29/hr, H200 $4.99/hr, B200 $7.49/hr (others listed)",
       "plans": {
         "free": "$200 free compute credit",
         "paid_entry": "No plan fee; limits rise with top-ups",
@@ -363,12 +387,15 @@
         "https://www.daytona.io/docs/en/billing",
         "https://www.daytona.io/docs/en/limits",
         "https://www.daytona.io/docs/en/sandboxes",
-        "https://www.daytona.io/docs/en/isolation"
+        "https://www.daytona.io/docs/en/isolation",
+        "https://www.daytona.io/docs/en/network-limits"
       ],
       "open_questions": [
         "Egress pricing not published.",
         "Tier 1 memory pool is listed as both 10 GiB and 20 GiB on the limits page.",
-        "Tier limits are a shared pool across all running sandboxes."
+        "Tier limits are a shared pool across all running sandboxes.",
+        "Free credit is not available for GPU sandboxes; spot GPU sandboxes require Tier 2 or higher.",
+        "The pricing page does not say whether the 5 free GiB of storage are per sandbox or per organisation; this comparison applies them per sandbox."
       ]
     },
     {
@@ -376,7 +403,7 @@
       "name": "Modal",
       "website": "https://modal.com",
       "pricing_url": "https://modal.com/pricing",
-      "last_verified": "2026-10-16",
+      "last_verified": "2026-11-30",
       "billing": {
         "granularity": "per second",
         "minimum_billed_seconds": null,
@@ -398,10 +425,10 @@
         "max_size": {
           "vcpu": null,
           "memory_gib": null,
-          "disk_gb": 3072,
+          "disk_gb": 512,
           "hard": true,
-          "quote": "The maximum disk size is 3.0 TiB (3,145,728 MiB). (A CPU and memory maximum is enforced at creation but not published.)",
-          "source": "https://modal.com/docs/guide/resources"
+          "quote": "Sandboxes have the same disk limits as other Modal containers, and their disk size cannot be increased. On the VM runtime, the root filesystem is a fixed 512 GiB.",
+          "source": "https://modal.com/docs/guide/sandbox-resources"
         }
       },
       "storage": {
@@ -410,25 +437,25 @@
         "snapshot_per_gb_month": null
       },
       "network": {
-        "egress": "$0.04/GiB (1 TiB/mo included on Starter)",
+        "egress": "$0.04/GiB (1 TiB/mo included on Starter, 10 TiB on Team)",
         "egress_per_gb": 0.04
       },
       "gpu": "Standard GPU rates + CPU/RAM: L4 ~$0.80/hr, A100 80GB ~$2.50/hr, H100 ~$3.95/hr",
       "plans": {
         "free": "Starter: $30/mo free credits",
-        "paid_entry": "Team $250/mo + usage",
+        "paid_entry": "Team $250/mo + usage ($100/mo credits)",
         "tiers": [
           {
             "name": "Starter",
             "monthly_fee": 0,
-            "max_concurrent_sandboxes": 100,
+            "max_concurrent_sandboxes": 250,
             "max_concurrent_vcpu": null,
             "max_session_hours": 24
           },
           {
             "name": "Team",
             "monthly_fee": 250,
-            "max_concurrent_sandboxes": 5000,
+            "max_concurrent_sandboxes": 10000,
             "max_concurrent_vcpu": null,
             "max_session_hours": 24
           }
@@ -436,7 +463,7 @@
         "custom_tier": "Enterprise (custom)"
       },
       "platform": {
-        "isolation": "gVisor (default) or VM runtime",
+        "isolation": "gVisor or VM runtime (Modal chooses if unset)",
         "byoc": "No",
         "max_session": "5 min default, up to 24 h",
         "limits_published": true
@@ -445,93 +472,15 @@
         "https://modal.com/pricing",
         "https://modal.com/docs/guide/sandbox",
         "https://modal.com/docs/guide/sandbox-resources",
-        "https://modal.com/docs/guide/resources"
+        "https://modal.com/docs/guide/resources",
+        "https://modal.com/docs/guide/scale",
+        "https://modal.com/docs/guide/network-egress-billing"
       ],
       "open_questions": [
-        "Billed on max(request, actual usage). Modal recommends requesting ~p50-75 of CPU and bursting, which can cost less than the fixed-size figures here.",
-        "Sandbox CPU/RAM rates are ~3x Modal Function rates; the pricing page does not state why.",
-        "Snapshot pricing not published."
-      ]
-    },
-    {
-      "id": "runloop",
-      "name": "Runloop",
-      "status_notice": {
-        "label": "shutting down",
-        "text": "Runloop is winding down its services. Support for existing customers continues through November 13, 2026 at 11:59 PM PT.",
-        "source": "https://docs.runloop.ai/docs/devboxes/configuration/sizes"
-      },
-      "website": "https://runloop.ai",
-      "pricing_url": "https://runloop.ai/pricing",
-      "last_verified": "2026-10-16",
-      "billing": {
-        "granularity": "per second",
-        "minimum_billed_seconds": null,
-        "idle": "Billed while running (by default nothing happens on idle); suspend (Pro plan) = storage only"
-      },
-      "compute": {
-        "model": "allocated",
-        "cpu_per_vcpu_hour": 0.108,
-        "memory_per_gib_hour": 0.0252,
-        "disk_per_gb_hour": 0.00034236,
-        "disk_free_gb": null,
-        "min_memory_gib_per_vcpu": null,
-        "per_sandbox_fee": 0,
-        "raw_quotes": [
-          "Devbox CPU $0.108 / CPU-hr",
-          "Devbox Memory $0.0252 / GB-hr",
-          "Devbox Storage $0.00034236 / GB-hr",
-          "MEDIUM 2 CPU / 4 GB / 8 GB disk $0.3195"
-        ],
-        "max_size": {
-          "vcpu": 16,
-          "memory_gib": 64,
-          "disk_gb": 64,
-          "hard": true,
-          "quote": "CPU: ... max is 16 cores. Memory: ... max is 64GiB. Storage: ... max is 64GiB.",
-          "source": "https://docs.runloop.ai/docs/devboxes/configuration/sizes"
-        }
-      },
-      "storage": {
-        "summary": "Devbox disk $0.00034236/GB-hr (~$0.25/GB-mo); snapshots ~$0.05/GB-mo",
-        "persistent_per_gb_month": 0.2499,
-        "snapshot_per_gb_month": 0.0526
-      },
-      "network": {
-        "egress": "Not published",
-        "egress_per_gb": null
-      },
-      "gpu": "Not listed",
-      "plans": {
-        "free": "$50 trial credit (3 running devboxes)",
-        "paid_entry": "Basic: usage only; Pro $250/mo + usage (adds suspend/resume)",
-        "tiers": [
-          {
-            "name": "Basic",
-            "monthly_fee": 0,
-            "max_concurrent_sandboxes": null,
-            "max_concurrent_vcpu": null,
-            "max_session_hours": null
-          }
-        ],
-        "custom_tier": "Enterprise (VPC deployment)"
-      },
-      "platform": {
-        "isolation": "microVM",
-        "byoc": "Enterprise (VPC deployment)",
-        "max_session": "1 h default lifetime, configurable",
-        "limits_published": false
-      },
-      "sources": [
-        "https://runloop.ai/pricing",
-        "https://docs.runloop.ai/docs/devboxes/configuration/sizes",
-        "https://docs.runloop.ai/docs/devboxes/lifecycle"
-      ],
-      "open_questions": [
-        "Egress pricing not published.",
-        "Paid-plan concurrency limits not published.",
-        "Pricing FAQ example ('2-CPU / 4 GB … 8 hours … approximately $2.73/day') does not match the listed unit rates, which give $2.53; the unit rates and size table agree with each other and are used here.",
-        "Suspend/resume is listed as a Pro plan feature."
+        "Billed on max(request, actual usage). Modal now advises most Sandboxes not to set a request (default reservation 0.125 cores / 128 MiB), so you pay for active use; the figures here assume an explicit request for the full size and can overstate cost.",
+        "Sandbox CPU/RAM rates are 3x Modal Function rates: \"Sandboxes are billed at non-preemptible rates of 3x list price.\"",
+        "Snapshot pricing not published.",
+        "Concurrency limits are per workspace container counts (250 Starter / 10,000 Team); sandboxes are containers."
       ]
     },
     {
@@ -539,7 +488,7 @@
       "name": "Vercel Sandbox",
       "website": "https://vercel.com/docs/vercel-sandbox",
       "pricing_url": "https://vercel.com/docs/vercel-sandbox/pricing",
-      "last_verified": "2026-10-16",
+      "last_verified": "2026-11-30",
       "billing": {
         "granularity": "CPU: active time; memory: 1-min increments",
         "minimum_billed_seconds": 60,
@@ -569,17 +518,17 @@
         }
       },
       "storage": {
-        "summary": "64 GB ephemeral NVMe included; snapshots $0.08/GB-mo",
+        "summary": "64 GB ephemeral NVMe included; snapshots $0.08/GB-mo; drives $0.05/GB-mo + I/O",
         "persistent_per_gb_month": 0.05,
         "snapshot_per_gb_month": 0.08
       },
       "network": {
-        "egress": "Included in CDN (Pro); $0.15/GB (Enterprise)",
+        "egress": "20 GB/mo (Hobby); included in CDN (Pro); $0.15/GB (Enterprise)",
         "egress_per_gb": null
       },
       "gpu": "Not offered",
       "plans": {
-        "free": "Hobby: 5 h active CPU, 420 GB-hr memory/mo; 45 min sessions; 10 concurrent",
+        "free": "Hobby: 5 h active CPU, 420 GB-hr memory, 5,000 creations/mo; 45 min sessions; 10 concurrent",
         "paid_entry": "Pro $20/mo (credited against usage)",
         "tiers": [
           {
@@ -601,7 +550,8 @@
             "max_sandbox_memory_gib": 16
           }
         ],
-        "custom_tier": "Enterprise (custom)"
+        "custom_tier": "Enterprise (custom pricing; up to 32 vCPU / 64 GB; same 24 h session cap)",
+        "session_fallback": "stop and resume (starts a new session)"
       },
       "platform": {
         "isolation": "Firecracker microVM",
@@ -615,19 +565,20 @@
       ],
       "open_questions": [
         "Rates shown are iad1; other regions differ.",
-        "Each vCPU includes 2 GB memory; sizes are 1 or an even number of vCPUs."
+        "Each vCPU includes 2 GB memory; sizes are 1 or an even number of vCPUs.",
+        "Drives: $0.05/GB-month storage, $0.0015/GB reads, $0.004/GB writes (iad1; rates vary by region)."
       ]
     },
     {
       "id": "cloudflare",
       "name": "Cloudflare Sandbox",
       "website": "https://developers.cloudflare.com/sandbox/",
-      "pricing_url": "https://developers.cloudflare.com/containers/pricing/",
-      "last_verified": "2026-10-16",
+      "pricing_url": "https://developers.cloudflare.com/containers/platform/pricing/",
+      "last_verified": "2026-11-30",
       "billing": {
         "granularity": "per 10 ms",
         "minimum_billed_seconds": null,
-        "idle": "Memory/disk billed while awake; CPU only when busy; sleeps after 10 min (default)"
+        "idle": "Memory/disk billed while running; CPU only when busy; stops shortly after inactivity unless an inactivity timeout (up to 6 h) is set"
       },
       "compute": {
         "model": "active_cpu",
@@ -635,7 +586,7 @@
         "memory_per_gib_hour": 0.009,
         "disk_per_gb_hour": 0.000252,
         "disk_free_gb": null,
-        "min_memory_gib_per_vcpu": 3,
+        "min_memory_gib_per_vcpu": null,
         "per_sandbox_fee": 0,
         "raw_quotes": [
           "+$0.000020 per additional vCPU-second",
@@ -647,50 +598,52 @@
           "vcpu": 4,
           "memory_gib": 12,
           "disk_gb": 20,
-          "hard": true,
-          "quote": "Custom instance types: Maximum vCPU 4, Maximum Memory 12 GiB, Maximum Disk 20 GB",
-          "source": "https://developers.cloudflare.com/containers/platform-details/limits/"
+          "hard": false,
+          "quote": "vCPU per instance | 4; Memory per instance | 12 GiB; Disk per instance | 20 GB. All instance size maximums and account limits on this page are defaults and can be increased.",
+          "source": "https://developers.cloudflare.com/containers/platform/limits/"
         }
       },
       "storage": {
-        "summary": "Disk $0.00000007/GB-s while running; no persistent volume pricing",
+        "summary": "Disk $0.00000007/GB-s while running; no persistent volume pricing; snapshots free during beta",
         "persistent_per_gb_month": null,
         "snapshot_per_gb_month": null
       },
       "network": {
-        "egress": "$0.025/GB NA/EU (1 TB included)",
+        "egress": "$0.025/GB NA/EU (1 TB included); $0.05/GB Oceania, Korea, Taiwan and $0.04/GB elsewhere (500 GB included)",
         "egress_per_gb": 0.025
       },
       "gpu": "Not offered",
       "plans": {
-        "free": "Included in Workers Paid: 375 vCPU-min, 25 GiB-hr memory/mo",
+        "free": "Included in Workers Paid: 375 vCPU-min, 25 GiB-hr memory, 200 GB-hr disk/mo",
         "paid_entry": "Workers Paid $5/mo + usage",
         "tiers": [
           {
             "name": "Workers Paid",
             "monthly_fee": 5,
             "max_concurrent_sandboxes": null,
-            "max_concurrent_vcpu": 1500,
+            "max_concurrent_vcpu": 15000,
             "max_session_hours": null
           }
         ],
         "custom_tier": "Enterprise (custom limits)"
       },
       "platform": {
-        "isolation": "Firecracker microVM",
+        "isolation": "microVM",
         "byoc": "No",
-        "max_session": "No published max; keepAlive keeps billing",
+        "max_session": "No published max; inactivity timeout up to 6 h",
         "limits_published": true
       },
       "sources": [
-        "https://developers.cloudflare.com/containers/pricing/",
-        "https://developers.cloudflare.com/sandbox/platform/pricing/",
-        "https://developers.cloudflare.com/containers/platform-details/limits/"
+        "https://developers.cloudflare.com/containers/platform/pricing/",
+        "https://developers.cloudflare.com/containers/platform/limits/",
+        "https://developers.cloudflare.com/sandbox/",
+        "https://developers.cloudflare.com/sandbox/concepts/lifetime/"
       ],
       "open_questions": [
         "Durable Objects and Workers request charges apply on top and are not modelled.",
-        "Custom instance types need at least 3 GiB memory per vCPU (1-4 vCPU), so 2 vCPU is billed with at least 6 GiB.",
-        "Account limits are defaults and can be increased."
+        "Sandbox containers use the durable_object scheduling policy (public beta), whose custom instance types have minimums of 1/16 vCPU, 256 MiB memory and 2 GB disk; no memory-per-vCPU ratio is published, so the requested size is billed. The legacy default policy may have different constraints.",
+        "Account limits are defaults and can be increased.",
+        "Account limits also cap concurrent memory (60 TiB) and disk (300 TB)."
       ]
     },
     {
@@ -698,7 +651,7 @@
       "name": "Sprites (Fly.io)",
       "website": "https://sprites.dev",
       "pricing_url": "https://fly.io/sprites",
-      "last_verified": "2026-10-16",
+      "last_verified": "2026-11-30",
       "billing": {
         "granularity": "usage-metered (page says hourly; docs say per-second)",
         "minimum_billed_seconds": null,
@@ -738,8 +691,8 @@
       },
       "gpu": "Not offered",
       "plans": {
-        "free": "$30 trial credit",
-        "paid_entry": "Pay-as-you-go; prepaid tiers (e.g. Hero $100/mo)",
+        "free": "$1 trial credit (7 days); Free plan $5 usage/mo once a card is added",
+        "paid_entry": "Pay-as-you-go; monthly plans with included usage (e.g. Hero $100/mo)",
         "tiers": [
           {
             "name": "Pay-as-you-go",
@@ -749,7 +702,7 @@
             "max_session_hours": null
           }
         ],
-        "custom_tier": "Higher tiers (Champion and above)"
+        "custom_tier": "Higher plans (Champion and above; prices not published)"
       },
       "platform": {
         "isolation": "microVM",
@@ -760,12 +713,13 @@
       "sources": [
         "https://fly.io/sprites",
         "https://docs.fly.io/sprites",
-        "https://docs.fly.io/sprites/concepts/lifecycle"
+        "https://docs.fly.io/sprites/concepts/lifecycle",
+        "https://fly.io/pricing"
       ],
       "open_questions": [
         "Fixed 8 vCPU / 100 GB per Sprite; memory is platform-managed. CPU and memory are billed on actual use, not allocation; this comparison assumes the stated memory is fully used.",
         "The pricing page says 'billed hourly'; the docs comparison table says 'Per-second'.",
-        "Pay-as-you-go concurrency limits not published (Hero tier, $100/mo: 100 running)."
+        "Pay-as-you-go concurrency limits not published (Free plan: up to 3 Sprites; Hero, $100/mo: 100 running, includes 1,200 CPU-hours, 4,800 RAM GB-hours, 150 GB storage; usage above a plan's allowance is billed at standard rates)."
       ]
     }
   ],

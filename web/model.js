@@ -108,7 +108,7 @@ export function pickTier(p, w) {
   return {
     label: label(t),
     fee: t.monthly_fee,
-    warning: warn(`max session ${fmtG(t.max_session_hours)} h; restart or ${p.plans.custom_tier ?? "contact sales"}`),
+    warning: warn(`max session ${fmtG(t.max_session_hours)} h; ${p.plans.session_fallback || `restart or ${p.plans.custom_tier ?? "contact sales"}`}`),
   };
 }
 

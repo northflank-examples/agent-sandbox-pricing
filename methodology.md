@@ -22,14 +22,13 @@ How the prices in this repository are collected, normalised and calculated, so y
 | CPU units | Per **vCPU** (one hyperthread). Modal quotes per physical core = 2 vCPU, so its rate is halved. |
 | GB vs GiB memory | Treated as equal. For Northflank this is confirmed, because its plan prices only reproduce if 4096 MB = 4 GB. For other vendors that say "GB" it's unconfirmed; the difference is ~7%. |
 | Fixed sizes (Northflank cloud plans) | The cheapest plan with at least the requested vCPU and memory is billed. |
-| Bundled sizes (Runloop presets) | Unit rates are used; they reproduce the preset prices exactly. |
 | Request vs usage (Modal) | Priced at the request, i.e. as if you reserve what you need. |
-| Minimum memory ratios (Cloudflare ≥ 3 GiB/vCPU, Vercel 2 GB/vCPU) | Memory is billed at the higher of what you request and what the provider requires. |
+| Minimum memory ratios (Vercel 2 GB/vCPU) | Memory is billed at the higher of what you request and what the provider requires. |
 | Minimum billing increments (Vercel memory: 1 min) | Runtime is rounded up to the minimum. |
 | Per-sandbox fees (Vercel creations) | Added per sandbox. |
 | Included disk (Daytona first 5 GiB) | Subtracted before disk is charged. |
-| Maximum sandbox size (Cloudflare 4 vCPU / 12 GiB / 20 GB, Runloop 16 / 64 / 64, Vercel 32 / 64 / 64, Sprites 8 vCPU / 100 GB, Modal 3 TiB disk) | Above a hard maximum the provider shows **n/a**: there is no size to buy. |
-| Default per-sandbox limit (Daytona 4 vCPU / 8 GiB / 10 GB) | The price is still shown, with a ⚠ in the plan column, because the limit is an organisation default rather than a hard ceiling. |
+| Maximum sandbox size (Vercel 32 / 64 / 64, Sprites 8 vCPU / 100 GB, Modal 512 GiB disk) | Above a hard maximum the provider shows **n/a**: there is no size to buy. |
+| Default per-sandbox limit (Daytona 4 vCPU / 8 GiB / 10 GB, Cloudflare 4 vCPU / 12 GiB / 20 GB) | The price is still shown, with a ⚠ in the plan column, because the limit is an account default rather than a hard ceiling. |
 | Per-plan size caps (Vercel Hobby 4 vCPU / 8 GB, Pro 8 / 16; E2B Hobby 8 vCPU / 8 GiB / 10 GiB disk) | The cheapest plan that fits must also allow the sandbox size. |
 
 ## Cost formula
@@ -55,13 +54,12 @@ The implementation is [`scripts/model.py`](scripts/model.py), about 100 lines wi
 
 | Vendor figure | Cases | Result |
 | --- | --- | --- |
-| Northflank plan prices (nf-compute-10 to nf-compute-32-488) | 18 | Match within $0.002/hr (vendor rounds to 4 dp) |
+| Northflank plan prices (nf-compute-10 to nf-compute-32-488) | 21 | Match within $0.002/hr (vendor rounds to 4 dp) |
 | E2B pricing calculator (1,000 sandbox-hours at default size → $166) | 1 | $165.60 |
-| Runloop size table (X_SMALL to XX_LARGE) | 6 | Exact |
 | Vercel "Example calculations" (10% CPU) | 4 | Exact |
 | Sprites pricing examples (CPU + RAM + hot storage) | 2 | Within line-item rounding |
 
-Where a vendor's own figures disagree with its listed rates, the rates are used and the discrepancy is noted on the provider page. For example, Runloop's FAQ estimate of $2.73/day doesn't match its unit rates, which give $2.53/day.
+Where a vendor's own figures disagree with its listed rates, the rates are used and the discrepancy is noted on the provider page. For example, E2B's billing docs give a default of 2 vCPU / 512 MiB RAM while its pricing page says 2 vCPU / 4 GiB; the pricing page is used.
 
 ### Plan selection
 
