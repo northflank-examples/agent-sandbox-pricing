@@ -8,6 +8,7 @@ All tables are generated from [`data/pricing.json`](../data/pricing.json) and ve
 | Provider | CPU / vCPU-hr | RAM / GiB-hr | Billed size for 2 vCPU + 4 GiB | Per hour (CPU 100% busy) | Per hour (CPU 25% busy) | Billing model | Billing unit | Source |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | [Northflank](../providers/northflank.md) | $0.01667 | $0.00833 | 2 vCPU / 4 GiB | $0.0667 | $0.0667 | allocated | per second | [pricing](https://northflank.com/pricing) |
+| [Canter](../providers/canter.md) | n/a | n/a | 2 vCPU / 4 GiB | $0.0167 | $0.0167 | allocated capacity units | per awake minute | [pricing](https://canter.dev/sandboxes/cost) |
 | [Cloudflare Sandbox](../providers/cloudflare.md) | $0.072 | $0.009 | 2 vCPU / 4 GiB | $0.1800 | $0.0720 | active CPU | per 10 ms | [pricing](https://developers.cloudflare.com/containers/platform/pricing/) |
 | [Sprites (Fly.io)](../providers/sprites.md) | $0.0385 | $0.02187 | 2 vCPU / 4 GiB (used) | $0.1645 | $0.1067 | usage | usage-metered (page says hourly; docs say per-second) | [pricing](https://fly.io/sprites) |
 | [Vercel Sandbox](../providers/vercel.md) | $0.128 | $0.0212 | 2 vCPU / 4 GiB | $0.3408 | $0.1488 | active CPU | CPU: active time; memory: 1-min increments | [pricing](https://vercel.com/docs/vercel-sandbox/pricing) |
@@ -34,6 +35,7 @@ Price per hour for one **2 vCPU / 4 GiB** sandbox at different levels of CPU act
 | [Vercel Sandbox](../providers/vercel.md) | $0.0976 | $0.1488 | $0.2128 | $0.3408 |
 | [Cloudflare Sandbox](../providers/cloudflare.md) | $0.0432 | $0.0720 | $0.1080 | $0.1800 |
 | [Sprites (Fly.io)](../providers/sprites.md) | $0.0914 | $0.1067 | $0.1260 | $0.1645 |
+| [Canter](../providers/canter.md) | $0.0167 | $0.0167 | $0.0167 | $0.0167 |
 <!-- END GENERATED: sensitivity -->
 
 ## Plans, free tiers and idle billing
@@ -48,6 +50,7 @@ Price per hour for one **2 vCPU / 4 GiB** sandbox at different levels of CPU act
 | [Vercel Sandbox](../providers/vercel.md) | Hobby: 5 h active CPU, 420 GB-hr memory, 5,000 creations/mo; 45 min sessions; 10 concurrent | Pro $20/mo (credited against usage) | 45 min (Hobby), 24 h (Pro); resets on stop/resume | Memory billed while running; CPU only when busy; stopped = snapshot storage |
 | [Cloudflare Sandbox](../providers/cloudflare.md) | Included in Workers Paid: 375 vCPU-min, 25 GiB-hr memory, 200 GB-hr disk/mo | Workers Paid $5/mo + usage | No published max; inactivity timeout up to 6 h | Memory/disk billed while running; CPU only when busy; stops shortly after inactivity unless an inactivity timeout (up to 6 h) is set |
 | [Sprites (Fly.io)](../providers/sprites.md) | $1 trial credit (7 days); Free plan $5 usage/mo once a card is added | Pay-as-you-go; monthly plans with included usage (e.g. Hero $100/mo) | No limit (persistent) | Only billed while running; pauses after ~30 s idle (warm/cold not billed) |
+| [Canter](../providers/canter.md) | 50 shared awake hours/month for the eligible 1 vCPU / 1 GiB workspace tier; this paid example excludes it. | Usage-based sandbox compute | Not modeled | Awake compute stops when sleeping; retained storage is separate. |
 <!-- END GENERATED: plans -->
 
 ## Storage, network, GPU and isolation
@@ -62,6 +65,7 @@ Price per hour for one **2 vCPU / 4 GiB** sandbox at different levels of CPU act
 | [Vercel Sandbox](../providers/vercel.md) | 64 GB ephemeral NVMe included; snapshots $0.08/GB-mo; drives $0.05/GB-mo + I/O | 20 GB/mo (Hobby); included in CDN (Pro); $0.15/GB (Enterprise) | Not offered | Firecracker microVM | No |
 | [Cloudflare Sandbox](../providers/cloudflare.md) | Disk $0.00000007/GB-s while running; no persistent volume pricing; snapshots free during beta | $0.025/GB NA/EU (1 TB included); $0.05/GB Oceania, Korea, Taiwan and $0.04/GB elsewhere (500 GB included) | Not offered | microVM | No |
 | [Sprites (Fly.io)](../providers/sprites.md) | Persistent: hot ~$0.50/GB-mo while awake, cold ~$0.02/GB-mo | Not metered today | Not offered | microVM | No |
+| [Canter](../providers/canter.md) | Retained storage is billed separately; excluded from this compute estimate. | Not modeled | Not modeled | Firecracker microVM | Not modeled |
 <!-- END GENERATED: extras -->
 
 ## Related

@@ -1,12 +1,18 @@
 // Port of scripts/model.py for the web estimator. Keep the two in sync:
 // scripts/check_web_model.py fails CI if they disagree on any provider or workload.
 
+function allocatedCompute(c, vcpu, mem) {
+  if (c.model === "capacity_units") return Math.max(vcpu, Math.ceil(mem)) * c.unit_per_hour;
+  return vcpu * c.cpu_per_vcpu_hour + mem * c.memory_per_gib_hour;
+}
+
 function requestedSize(p, w) {
   const c = p.compute;
   if (c.fixed_sizes && c.fixed_sizes.length) {
-    const fits = c.fixed_sizes.filter((s) => s.vcpu >= w.vcpu && s.memory_gib >= w.memory_gib);
+    const fits = c.fixed_sizes.filter((s) => s.vcpu >= w.vcpu && s.memory_gib >= w.memory_gib &&
+      (s.disk_gb == null || s.disk_gb >= w.disk_gb));
     if (!fits.length) return null;
-    const price = (s) => s.vcpu * c.cpu_per_vcpu_hour + s.memory_gib * c.memory_per_gib_hour;
+    const price = (s) => allocatedCompute(c, s.vcpu, s.memory_gib);
     // Python's min() keeps the first of equal elements; reduce with strict < does the same.
     const best = fits.reduce((a, b) => (price(b) < price(a) ? b : a));
     return [best.vcpu, best.memory_gib];
@@ -41,13 +47,17 @@ export function billedSize(p, w) {
 
 export function hourlyCost(p, w) {
   const c = p.compute;
-  if (c.cpu_per_vcpu_hour == null || c.memory_per_gib_hour == null) return null;
+  if (c.model === "capacity_units") {
+    if (c.unit_per_hour == null) return null;
+  } else if (c.cpu_per_vcpu_hour == null || c.memory_per_gib_hour == null) {
+    return null;
+  }
   const size = billedSize(p, w);
   if (!size) return null;
   let [vcpu, mem] = size;
   if (c.model === "active_cpu" || c.model === "usage") vcpu *= w.cpu_utilisation;
   const disk = Math.max(0, w.disk_gb - (c.disk_free_gb || 0));
-  return vcpu * c.cpu_per_vcpu_hour + mem * c.memory_per_gib_hour + disk * (c.disk_per_gb_hour || 0);
+  return allocatedCompute(c, vcpu, mem) + disk * (c.disk_per_gb_hour || 0);
 }
 
 export function workloadCost(p, w) {
