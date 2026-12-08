@@ -1,6 +1,6 @@
 # Agent Sandbox Pricing Comparison
 
-> Open, source-linked comparison of AI agent sandbox (code-execution environment) pricing across Northflank, E2B, Daytona, Modal, Vercel Sandbox, Cloudflare Sandbox and Sprites (Fly.io). It covers per-vCPU and per-GiB rates, billing models, idle billing, plan fees, concurrency and session limits, and total cost for standard agent workloads. Prices last verified 2026-11-30. Maintained by Northflank.
+> Open, source-linked comparison of AI agent sandbox (code-execution environment) pricing across Northflank, E2B, Daytona, Modal, Vercel Sandbox, Cloudflare Sandbox, Sprites (Fly.io) and Canter. It covers per-vCPU and per-GiB rates, billing models, idle billing, plan fees, concurrency and session limits, and total cost for standard agent workloads. Provider pages give individual verification dates. Maintained by Northflank.
 
 ## Main pages
 - [README](README.md): summary tables, workload costs, FAQ
@@ -23,6 +23,7 @@
 - [Vercel Sandbox](providers/vercel.md)
 - [Cloudflare Sandbox](providers/cloudflare.md)
 - [Sprites (Fly.io)](providers/sprites.md)
+- [Canter](providers/canter.md): capacity-unit compute, eligible workspace rates and limits to check
 
 ## Data
 - [pricing.json](data/pricing.json): machine-readable rates, plans and scenarios

@@ -21,7 +21,7 @@ How the prices in this repository are collected, normalised and calculated, so y
 | Time units (per second, per 10 ms, per hour) | Converted to per hour: per-second rate × 3,600 |
 | CPU units | Per **vCPU** (one hyperthread). Modal quotes per physical core = 2 vCPU, so its rate is halved. |
 | GB vs GiB memory | Treated as equal. For Northflank this is confirmed, because its plan prices only reproduce if 4096 MB = 4 GB. For other vendors that say "GB" it's unconfirmed; the difference is ~7%. |
-| Fixed sizes (Northflank cloud plans) | The cheapest plan with at least the requested vCPU and memory is billed. |
+| Fixed sizes (Northflank cloud plans and Canter) | The cheapest published size satisfying the requested resources is billed. Where the size includes disk, it must meet the disk requirement as well. |
 | Request vs usage (Modal) | Priced at the request, i.e. as if you reserve what you need. |
 | Minimum memory ratios (Vercel 2 GB/vCPU) | Memory is billed at the higher of what you request and what the provider requires. |
 | Minimum billing increments (Vercel memory: 1 min) | Runtime is rounded up to the minimum. |
@@ -46,7 +46,9 @@ hourly  = billed_vcpu × cpu_rate + billed_memory × memory_rate + billed_disk �
 total   = sandboxes × (max(hours, minimum_billing) × hourly + per_sandbox_fee)
 ```
 
-The implementation is [`scripts/model.py`](scripts/model.py), about 100 lines with no dependencies.
+For a capacity-unit model, the compute term is `max(allocated_vcpu, ceil(allocated_memory_gib)) × unit_per_hour`. The Canter row uses the $3.00 per 720 awake hours rate and excludes retained storage. Check applicable workspace limits and any other charges separately.
+
+The implementation is [`scripts/model.py`](scripts/model.py).
 
 ## Validation against vendor figures
 
