@@ -4,6 +4,7 @@ const MODEL_LABELS = {
   allocated: "Allocated",
   request_or_usage: "max(request, usage)",
   active_cpu: "Active CPU",
+  capacity_units: "Allocated capacity units",
   usage: "Usage",
 };
 const FIELDS = ["count", "concurrency", "duration", "unit", "vcpu", "memory_gib", "disk_gb", "cpu_utilisation"];

@@ -6,6 +6,7 @@ Four standard workloads, priced on every provider using the same assumptions. To
 | Provider | [1,000 × 5 min](../scenarios/short-lived-agents.md) | [100 × 1 h](../scenarios/100-sandboxes.md) | [1,000 × 2 h](../scenarios/large-batch.md) | [10 × 24/7 (month)](../scenarios/long-running-agents.md) |
 | --- | --- | --- | --- | --- |
 | [Northflank](../providers/northflank.md) | $2.78 | $6.67 | $133.32 | $486.62 |
+| [Canter](../providers/canter.md) | $0.69 | $1.67 | $33.33 | $121.67 |
 | [Cloudflare Sandbox](../providers/cloudflare.md) | $4.60 | $7.45 | $221.04 | $404.71 |
 | [Sprites (Fly.io)](../providers/sprites.md) | $5.53 | $11.36 | $265.66 | $794.68 |
 | [Vercel Sandbox](../providers/vercel.md) | $8.87 | $14.88 | $425.60 | $805.92 |

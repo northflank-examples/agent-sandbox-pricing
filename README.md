@@ -28,6 +28,7 @@ List prices for one sandbox with **2 vCPU and 4 GiB RAM**, sorted by the price f
 | Provider | CPU / vCPU-hr | RAM / GiB-hr | Billed size for 2 vCPU + 4 GiB | Per hour (CPU 100% busy) | Per hour (CPU 25% busy) | Billing model | Billing unit | Source |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | [Northflank](providers/northflank.md) | $0.01667 | $0.00833 | 2 vCPU / 4 GiB | $0.0667 | $0.0667 | allocated | per second | [pricing](https://northflank.com/pricing) |
+| [Canter](providers/canter.md) | n/a | n/a | 2 vCPU / 4 GiB | $0.0167 | $0.0167 | allocated capacity units | per awake minute | [pricing](https://canter.dev/sandboxes/cost) |
 | [Cloudflare Sandbox](providers/cloudflare.md) | $0.072 | $0.009 | 2 vCPU / 4 GiB | $0.1800 | $0.0720 | active CPU | per 10 ms | [pricing](https://developers.cloudflare.com/containers/platform/pricing/) |
 | [Sprites (Fly.io)](providers/sprites.md) | $0.0385 | $0.02187 | 2 vCPU / 4 GiB (used) | $0.1645 | $0.1067 | usage | usage-metered (page says hourly; docs say per-second) | [pricing](https://fly.io/sprites) |
 | [Vercel Sandbox](providers/vercel.md) | $0.128 | $0.0212 | 2 vCPU / 4 GiB | $0.3408 | $0.1488 | active CPU | CPU: active time; memory: 1-min increments | [pricing](https://vercel.com/docs/vercel-sandbox/pricing) |
@@ -48,6 +49,7 @@ Hourly rates don't answer "what will my bill be?", so here are four standard age
 | Provider | [1,000 × 5 min](scenarios/short-lived-agents.md) | [100 × 1 h](scenarios/100-sandboxes.md) | [1,000 × 2 h](scenarios/large-batch.md) | [10 × 24/7 (month)](scenarios/long-running-agents.md) |
 | --- | --- | --- | --- | --- |
 | [Northflank](providers/northflank.md) | $2.78 | $6.67 | $133.32 | $486.62 |
+| [Canter](providers/canter.md) | $0.69 | $1.67 | $33.33 | $121.67 |
 | [Cloudflare Sandbox](providers/cloudflare.md) | $4.60 | $7.45 | $221.04 | $404.71 |
 | [Sprites (Fly.io)](providers/sprites.md) | $5.53 | $11.36 | $265.66 | $794.68 |
 | [Vercel Sandbox](providers/vercel.md) | $8.87 | $14.88 | $425.60 | $805.92 |
@@ -111,6 +113,7 @@ Full breakdown: [comparisons/hidden-costs.md](comparisons/hidden-costs.md).
 | [Vercel Sandbox](providers/vercel.md) | Hobby: 5 h active CPU, 420 GB-hr memory, 5,000 creations/mo; 45 min sessions; 10 concurrent | Pro $20/mo (credited against usage) | 45 min (Hobby), 24 h (Pro); resets on stop/resume | Memory billed while running; CPU only when busy; stopped = snapshot storage |
 | [Cloudflare Sandbox](providers/cloudflare.md) | Included in Workers Paid: 375 vCPU-min, 25 GiB-hr memory, 200 GB-hr disk/mo | Workers Paid $5/mo + usage | No published max; inactivity timeout up to 6 h | Memory/disk billed while running; CPU only when busy; stops shortly after inactivity unless an inactivity timeout (up to 6 h) is set |
 | [Sprites (Fly.io)](providers/sprites.md) | $1 trial credit (7 days); Free plan $5 usage/mo once a card is added | Pay-as-you-go; monthly plans with included usage (e.g. Hero $100/mo) | No limit (persistent) | Only billed while running; pauses after ~30 s idle (warm/cold not billed) |
+| [Canter](providers/canter.md) | 50 shared awake hours/month for the eligible 1 vCPU / 1 GiB workspace tier; this paid example excludes it. | Usage-based sandbox compute | Not modeled | Awake compute stops when sleeping; retained storage is separate. |
 <!-- END GENERATED: plans -->
 
 Storage, egress, GPU, isolation technology and BYOC options are in [comparisons/pricing-comparison.md](comparisons/pricing-comparison.md).
@@ -151,6 +154,7 @@ Take 100 sandboxes running for one hour at 2 vCPU / 4 GiB with the CPU 25% busy 
 
 <!-- BEGIN GENERATED: answer:100-sandboxes -->
 - Northflank: $6.67
+- Canter: $1.67
 - Cloudflare Sandbox: $7.45
 - Sprites (Fly.io): $11.36
 - Vercel Sandbox: $14.88

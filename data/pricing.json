@@ -721,6 +721,94 @@
         "The pricing page says 'billed hourly'; the docs comparison table says 'Per-second'.",
         "Pay-as-you-go concurrency limits not published (Free plan: up to 3 Sprites; Hero, $100/mo: 100 running, includes 1,200 CPU-hours, 4,800 RAM GB-hours, 150 GB storage; usage above a plan's allowance is billed at standard rates)."
       ]
+    },
+    {
+      "id": "canter",
+      "name": "Canter",
+      "website": "https://canter.dev",
+      "pricing_url": "https://canter.dev/sandboxes/cost",
+      "last_verified": "2026-12-07",
+      "maintainer_disclosure": "Canter supplied this entry.",
+      "billing": {
+        "granularity": "per awake minute",
+        "minimum_billed_seconds": null,
+        "idle": "Awake compute stops when sleeping; retained storage is separate."
+      },
+      "compute": {
+        "model": "capacity_units",
+        "unit_per_hour": 0.004166666666666667,
+        "cpu_per_vcpu_hour": null,
+        "memory_per_gib_hour": null,
+        "disk_per_gb_hour": null,
+        "disk_free_gb": null,
+        "fixed_sizes": [
+          {
+            "name": "1x2",
+            "vcpu": 1,
+            "memory_gib": 2,
+            "disk_gb": 21.47483648
+          },
+          {
+            "name": "2x4",
+            "vcpu": 2,
+            "memory_gib": 4,
+            "disk_gb": 42.94967296
+          },
+          {
+            "name": "2x8",
+            "vcpu": 2,
+            "memory_gib": 8,
+            "disk_gb": 85.89934592
+          },
+          {
+            "name": "4x16",
+            "vcpu": 4,
+            "memory_gib": 16,
+            "disk_gb": 171.79869184
+          }
+        ],
+        "fixed_sizes_note": "The calculator uses $3.00 per unit per 720 awake hours. Eligible workspaces with the durable-sandbox tariff enabled use $2.50 per unit for the same period. Each unit is the larger of the allocated vCPU or RAM rounded up to whole GiB. The fixed disk sizes are 20, 40, 80 and 160 GiB, converted to GB for the estimator. This is a compute-only row.",
+        "min_memory_gib_per_vcpu": null,
+        "per_sandbox_fee": null,
+        "raw_quotes": [
+          "Sandbox compute: $2.50–$3.00 per unit per 720 awake hours."
+        ]
+      },
+      "storage": {
+        "summary": "Retained storage is billed separately; excluded from this compute estimate.",
+        "persistent_per_gb_month": null,
+        "snapshot_per_gb_month": null
+      },
+      "network": {
+        "egress": "Not modeled",
+        "egress_per_gb": null
+      },
+      "gpu": "Not modeled",
+      "plans": {
+        "free": "50 shared awake hours/month for the eligible 1 vCPU / 1 GiB workspace tier; this paid example excludes it.",
+        "paid_entry": "Usage-based sandbox compute",
+        "tiers": [],
+        "custom_tier": "Check current workspace limits and any plan charges"
+      },
+      "platform": {
+        "isolation": "Firecracker microVM",
+        "byoc": "Not modeled",
+        "max_session": "Not modeled",
+        "limits_published": false
+      },
+      "byoc_pricing": null,
+      "sources": [
+        "https://canter.dev/llms.txt",
+        "https://canter.dev/docs/sandboxes/sizes-and-billing",
+        "https://github.com/canter0/canter/blob/78e4f3717b73d2fce98400d73c26f85f180d6d29/pricing/resource.go",
+        "https://github.com/canter0/canter/blob/78e4f3717b73d2fce98400d73c26f85f180d6d29/internal/controlplane/sandboxes.go#L158-L161",
+        "https://github.com/canter0/canter/blob/78e4f3717b73d2fce98400d73c26f85f180d6d29/internal/controlplane/sandboxes.go#L167-L176",
+        "https://github.com/canter0/canter/blob/78e4f3717b73d2fce98400d73c26f85f180d6d29/internal/controlplane/sandbox_tools.go#L370-L381"
+      ],
+      "open_questions": [
+        "At 2 vCPU and 4 GiB for 500 awake hours, the $3.00 rate is $8.33 and the eligible $2.50 tariff gives $6.94. Check the live workspace quote before approval.",
+        "The example excludes account requirements, plan fees, retained storage, other charges and tax."
+      ]
     }
   ],
   "scenarios": [

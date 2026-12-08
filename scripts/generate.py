@@ -76,6 +76,7 @@ MODEL_LABEL = {
     "allocated": "allocated",
     "request_or_usage": "max(request, usage)",
     "active_cpu": "active CPU",
+    "capacity_units": "allocated capacity units",
     "usage": "usage",
 }
 
@@ -172,11 +173,17 @@ def block_provider(pid: str) -> str:
     p = next(p for p in PROVIDERS if p["id"] == pid)
     c, b = p["compute"], p["billing"]
     w = Workload(1, 60, 2, 4, cpu_utilisation=0.25)
+    if c["model"] == "capacity_units":
+        compute_rates = [["Capacity", f"{rate(c['unit_per_hour'])} per unit-hour"]]
+    else:
+        compute_rates = [
+            ["CPU", f"{rate(c['cpu_per_vcpu_hour'])} per vCPU-hour"],
+            ["Memory", f"{rate(c['memory_per_gib_hour'])} per GiB-hour"],
+        ]
     facts = table(["", ""], [
         ["Billing model", MODEL_LABEL[c["model"]]],
         ["Billing unit", b["granularity"]],
-        ["CPU", f"{rate(c['cpu_per_vcpu_hour'])} per vCPU-hour"],
-        ["Memory", f"{rate(c['memory_per_gib_hour'])} per GiB-hour"],
+        *compute_rates,
         ["2 vCPU + 4 GiB sandbox, 1 hour (CPU 25% busy)", money(hourly_cost(p, w), 4)],
         ["Storage", p["storage"]["summary"]],
         ["Egress", p["network"]["egress"]],

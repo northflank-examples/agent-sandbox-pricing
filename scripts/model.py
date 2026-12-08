@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import json
 from dataclasses import dataclass
+from math import ceil
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -54,13 +55,23 @@ class Workload:
         )
 
 
+def _allocated_compute(c: dict, vcpu: float, memory_gib: float) -> float:
+    if c["model"] == "capacity_units":
+        return max(vcpu, ceil(memory_gib)) * c["unit_per_hour"]
+    return vcpu * c["cpu_per_vcpu_hour"] + memory_gib * c["memory_per_gib_hour"]
+
+
 def _requested_size(p: dict, w: Workload) -> tuple[float, float] | None:
     c = p["compute"]
     if c.get("fixed_sizes"):
-        fits = [s for s in c["fixed_sizes"] if s["vcpu"] >= w.vcpu and s["memory_gib"] >= w.memory_gib]
+        fits = [
+            s for s in c["fixed_sizes"]
+            if s["vcpu"] >= w.vcpu and s["memory_gib"] >= w.memory_gib
+            and (s.get("disk_gb") is None or s["disk_gb"] >= w.disk_gb)
+        ]
         if not fits:
             return None
-        best = min(fits, key=lambda s: s["vcpu"] * c["cpu_per_vcpu_hour"] + s["memory_gib"] * c["memory_per_gib_hour"])
+        best = min(fits, key=lambda s: _allocated_compute(c, s["vcpu"], s["memory_gib"]))
         return best["vcpu"], best["memory_gib"]
     # Some providers force a minimum memory:vCPU ratio, so you pay for more RAM than you need.
     return w.vcpu, max(w.memory_gib, w.vcpu * (c.get("min_memory_gib_per_vcpu") or 0))
@@ -105,7 +116,10 @@ def billed_size(p: dict, w: Workload) -> tuple[float, float] | None:
 def hourly_cost(p: dict, w: Workload) -> float | None:
     """Compute cost of one sandbox for one hour of wall-clock runtime."""
     c = p["compute"]
-    if c["cpu_per_vcpu_hour"] is None or c["memory_per_gib_hour"] is None:
+    if c["model"] == "capacity_units":
+        if c.get("unit_per_hour") is None:
+            return None
+    elif c["cpu_per_vcpu_hour"] is None or c["memory_per_gib_hour"] is None:
         return None
     size = billed_size(p, w)
     if size is None:
@@ -115,8 +129,7 @@ def hourly_cost(p: dict, w: Workload) -> float | None:
         billed_vcpu = billed_vcpu * w.cpu_utilisation
     billed_disk = max(0.0, w.disk_gb - (c.get("disk_free_gb") or 0))
     return (
-        billed_vcpu * c["cpu_per_vcpu_hour"]
-        + billed_mem * c["memory_per_gib_hour"]
+        _allocated_compute(c, billed_vcpu, billed_mem)
         + billed_disk * (c.get("disk_per_gb_hour") or 0)
     )
 
