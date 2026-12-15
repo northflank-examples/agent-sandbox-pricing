@@ -105,12 +105,12 @@ Full breakdown: [comparisons/hidden-costs.md](comparisons/hidden-costs.md).
 | Provider | Free tier / credits | Paid entry | Max session | Idle billing |
 | --- | --- | --- | --- | --- |
 | [Northflank](providers/northflank.md) | Sandbox plan: 2 services, 2 jobs, 1 database; up to $20/mo of resources on Northflank Cloud | Pay-as-you-go, no plan fee | No limit | Billed while running; paused = no compute charge (volumes still billed) |
-| [E2B](providers/e2b.md) | Hobby: one-time $100 credit, 1 h sessions, 10 concurrent | Pro $150/mo + usage | Continuous runtime 1 h (Hobby) / 24 h (Pro); pausing resets it | Billed while running; paused, killed or timed out = billing stops |
+| [E2B](providers/e2b.md) | Hobby: one-time $100 credit, 1 h sessions, 10 concurrent, up to 8 vCPU / 8 GiB | Pro $150/mo + usage | Continuous runtime 1 h (Hobby) / 24 h (Pro); pausing resets it | Billed while running; paused, killed or timed out = billing stops |
 | [Daytona](providers/daytona.md) | $200 free compute credit | No plan fee; limits rise with top-ups | No limit (auto-stop default 15 min; 0 = never) | Auto-stops after 15 min without API/SDK activity (default), even if processes are running; stopped = disk only |
 | [Modal](providers/modal.md) | Starter: $30/mo free credits | Team $250/mo + usage ($100/mo credits) | 5 min default, up to 24 h | Billed while running; optional idle_timeout terminates |
 | [Vercel Sandbox](providers/vercel.md) | Hobby: 5 h active CPU, 420 GB-hr memory, 5,000 creations/mo; 45 min sessions; 10 concurrent | Pro $20/mo (credited against usage) | 45 min (Hobby), 24 h (Pro); resets on stop/resume | Memory billed while running; CPU only when busy; stopped = snapshot storage |
 | [Cloudflare Sandbox](providers/cloudflare.md) | Included in Workers Paid: 375 vCPU-min, 25 GiB-hr memory, 200 GB-hr disk/mo | Workers Paid $5/mo + usage | No published max; inactivity timeout up to 6 h | Memory/disk billed while running; CPU only when busy; stops shortly after inactivity unless an inactivity timeout (up to 6 h) is set |
-| [Sprites (Fly.io)](providers/sprites.md) | $1 trial credit (7 days); Free plan $5 usage/mo once a card is added | Pay-as-you-go; monthly plans with included usage (e.g. Hero $100/mo) | No limit (persistent) | Only billed while running; pauses after ~30 s idle (warm/cold not billed) |
+| [Sprites (Fly.io)](providers/sprites.md) | $1 trial credit (7 days); Free plan $5 usage/mo once a card is added | Pay As You Go ($0/mo, up to 100 Sprites); Team $250/mo incl. $150 usage (up to 2,500 Sprites) | No limit (persistent) | Only billed while running; pauses after ~30 s idle (warm/cold not billed) |
 <!-- END GENERATED: plans -->
 
 Storage, egress, GPU, isolation technology and BYOC options are in [comparisons/pricing-comparison.md](comparisons/pricing-comparison.md).

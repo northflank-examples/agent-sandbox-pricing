@@ -26,7 +26,7 @@ On allocated-resource providers, a sandbox that is running but waiting costs the
 | Vercel | 10 (Hobby) → 10,000 (Pro, $20/mo credited to usage) |
 | Daytona | 10 → 100 → 250 → 500 vCPU, unlocked by a linked card + $25 top-up / $500 top-up / $2,000 top-up every 30 days (prepaid credit, not a fee) |
 | Cloudflare | 15,000 concurrent vCPU per account on Workers Paid ($5/mo) |
-| Sprites | Not published for pay-as-you-go; Free plan up to 3 Sprites; Hero plan ($100/mo) allows 100 running |
+| Sprites | 3 Sprites (Free) → 100 (Pay As You Go, no plan fee) → 2,500 (Team, $250/mo incl. $150 usage) → custom |
 
 ## 3. Session length limits
 

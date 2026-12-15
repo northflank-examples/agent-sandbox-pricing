@@ -5,7 +5,7 @@ Northflank runs sandboxes in microVMs (Cloud Hypervisor) for CPU workloads and u
 > Disclosure: this repository is maintained by Northflank. Northflank's data follows the same methodology as every other provider here.
 
 <!-- BEGIN GENERATED: provider:northflank -->
-Last verified: **2026-11-30** · Official pricing: <https://northflank.com/pricing>
+Last verified: **2026-12-15** · Official pricing: <https://northflank.com/pricing>
 
 ## At a glance
 

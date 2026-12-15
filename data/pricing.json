@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "last_updated": "2026-11-30",
+  "last_updated": "2026-12-15",
   "currency": "USD",
   "notes": [
     "All rates are list prices for the default/US region, taken from official vendor pages on the date in each provider's last_verified field.",
@@ -15,7 +15,7 @@
       "maintainer_disclosure": true,
       "website": "https://northflank.com/product/sandboxes",
       "pricing_url": "https://northflank.com/pricing",
-      "last_verified": "2026-11-30",
+      "last_verified": "2026-12-15",
       "billing": {
         "granularity": "per second",
         "minimum_billed_seconds": null,
@@ -209,7 +209,7 @@
       "name": "E2B",
       "website": "https://e2b.dev",
       "pricing_url": "https://e2b.dev/pricing",
-      "last_verified": "2026-11-30",
+      "last_verified": "2026-12-15",
       "billing": {
         "granularity": "per second",
         "minimum_billed_seconds": null,
@@ -224,14 +224,14 @@
         "min_memory_gib_per_vcpu": null,
         "per_sandbox_fee": 0,
         "raw_quotes": [
-          "1 | Hobby / Pro | $0.000014/s",
-          "Memory (GiB) | Plan | Costs | 1 | Hobby / Pro | $0.0000045/s",
+          "vCPUs Plan Costs 1 Hobby / Pro $0.000014/s",
+          "Memory (GiB) Plan Costs ... 1 Hobby / Pro $0.0000045/s",
           "You pay per second for compute resources while your sandbox is running.",
-          "Example: | 100 sandboxes × 10 hrs = 1,000 hrs ... Usage Cost | $166"
+          "Defaults by template: base 2 vCPU / 512 MiB, code interpreter 2 vCPU / 2 GiB, desktop 8 vCPU / 8 GiB."
         ]
       },
       "storage": {
-        "summary": "Included (10 GiB Hobby / 20 GiB Pro)",
+        "summary": "Included: 10 GiB default (Hobby) / 20 GiB (Pro); up to 25 GiB / 50 GiB on request at template build",
         "persistent_per_gb_month": null,
         "snapshot_per_gb_month": null
       },
@@ -241,7 +241,7 @@
       },
       "gpu": "Not listed",
       "plans": {
-        "free": "Hobby: one-time $100 credit, 1 h sessions, 10 concurrent",
+        "free": "Hobby: one-time $100 credit, 1 h sessions, 10 concurrent, up to 8 vCPU / 8 GiB",
         "paid_entry": "Pro $150/mo + usage",
         "tiers": [
           {
@@ -252,35 +252,41 @@
             "max_session_hours": 1,
             "max_sandbox_vcpu": 8,
             "max_sandbox_memory_gib": 8,
-            "max_sandbox_disk_gb": 10
+            "max_sandbox_disk_gb": 25
           },
           {
             "name": "Pro",
             "monthly_fee": 150,
             "max_concurrent_sandboxes": 100,
             "max_concurrent_vcpu": null,
-            "max_session_hours": 24
+            "max_session_hours": 24,
+            "max_sandbox_vcpu": 32,
+            "max_sandbox_memory_gib": 32
           },
           {
             "name": "Pro+",
             "monthly_fee": 650,
             "max_concurrent_sandboxes": 600,
             "max_concurrent_vcpu": null,
-            "max_session_hours": 24
+            "max_session_hours": 24,
+            "max_sandbox_vcpu": 32,
+            "max_sandbox_memory_gib": 32
           },
           {
             "name": "Pro++",
             "monthly_fee": 1150,
             "max_concurrent_sandboxes": 1100,
             "max_concurrent_vcpu": null,
-            "max_session_hours": 24
+            "max_session_hours": 24,
+            "max_sandbox_vcpu": 32,
+            "max_sandbox_memory_gib": 32
           }
         ],
         "custom_tier": "Enterprise ($2,000/mo minimum commit, 500 concurrent included; multi-day sessions, BYOC)"
       },
       "platform": {
         "isolation": "Firecracker microVM",
-        "byoc": "Enterprise (AWS, GCP, Azure); Apache-2.0 runtime can be self-hosted",
+        "byoc": "Enterprise (AWS, GCP, Azure); separately, E2B Embed (Apache-2.0) can be self-hosted on one machine",
         "max_session": "Continuous runtime 1 h (Hobby) / 24 h (Pro); pausing resets it",
         "limits_published": true
       },
@@ -288,12 +294,12 @@
         "https://e2b.dev/pricing",
         "https://docs.e2b.dev/billing",
         "https://docs.e2b.dev/sandbox/persistence",
-        "https://docs.e2b.dev/byoc",
-        "https://github.com/e2b-dev/runtime"
+        "https://docs.e2b.dev/byoc"
       ],
       "open_questions": [
-        "Default RAM: the pricing page marks 4 GiB as default; the billing docs say '2 vCPU, 512 MiB RAM'.",
-        "Hobby sizing: the pricing page's Hobby card says \"Default sandbox CPU and RAM\" (custom CPU/RAM is listed under Pro), while the billing docs give Hobby a max of 8 vCPU / 8 GiB / 10 GiB disk. This comparison applies the billing-docs limits.",
+        "Max free disk space is 25 GiB (Hobby) / 50 GiB (Pro) per the billing docs; 10 / 20 GiB is the template-build default.",
+        "Pro sandboxes can go up to 32 vCPU / 32 GiB RAM 'on request'; this comparison applies that as Pro's max.",
+        "Enterprise concurrency: the pricing page says '$2,000/mo commit, 500 concurrent included'; the billing docs list Enterprise concurrency as '1,100+'.",
         "Egress pricing and paused-sandbox storage pricing are not published."
       ]
     },
@@ -302,7 +308,7 @@
       "name": "Daytona",
       "website": "https://www.daytona.io",
       "pricing_url": "https://www.daytona.io/pricing",
-      "last_verified": "2026-11-30",
+      "last_verified": "2026-12-15",
       "billing": {
         "granularity": "per second",
         "minimum_billed_seconds": null,
@@ -403,7 +409,7 @@
       "name": "Modal",
       "website": "https://modal.com",
       "pricing_url": "https://modal.com/pricing",
-      "last_verified": "2026-11-30",
+      "last_verified": "2026-12-15",
       "billing": {
         "granularity": "per second",
         "minimum_billed_seconds": null,
@@ -423,12 +429,12 @@
           "You pay for max(request, actual)"
         ],
         "max_size": {
-          "vcpu": null,
-          "memory_gib": null,
+          "vcpu": 128,
+          "memory_gib": 336,
           "disk_gb": 512,
           "hard": true,
-          "quote": "Sandboxes have the same disk limits as other Modal containers, and their disk size cannot be increased. On the VM runtime, the root filesystem is a fixed 512 GiB.",
-          "source": "https://modal.com/docs/guide/sandbox-resources"
+          "quote": "For CPU-only Functions and Sandboxes, the following maximum allocations apply. CPU 0.125 cores 64 cores; RAM 128 MiB 336 GiB. (Disk: on the VM runtime, the root filesystem is a fixed 512 GiB.)",
+          "source": "https://modal.com/docs/guide/resources"
         }
       },
       "storage": {
@@ -440,7 +446,7 @@
         "egress": "$0.04/GiB (1 TiB/mo included on Starter, 10 TiB on Team)",
         "egress_per_gb": 0.04
       },
-      "gpu": "Standard GPU rates + CPU/RAM: L4 ~$0.80/hr, A100 80GB ~$2.50/hr, H100 ~$3.95/hr",
+      "gpu": "Standard GPU rates + CPU/RAM: L4 ~$0.74/hr, A100 80GB ~$2.69/hr, H100 SXM5 ~$4.29/hr",
       "plans": {
         "free": "Starter: $30/mo free credits",
         "paid_entry": "Team $250/mo + usage ($100/mo credits)",
@@ -480,7 +486,8 @@
         "Billed on max(request, actual usage). Modal now advises most Sandboxes not to set a request (default reservation 0.125 cores / 128 MiB), so you pay for active use; the figures here assume an explicit request for the full size and can overstate cost.",
         "Sandbox CPU/RAM rates are 3x Modal Function rates: \"Sandboxes are billed at non-preemptible rates of 3x list price.\"",
         "Snapshot pricing not published.",
-        "Concurrency limits are per workspace container counts (250 Starter / 10,000 Team); sandboxes are containers."
+        "Concurrency limits are per workspace container counts (250 Starter / 10,000 Team); sandboxes are containers.",
+        "CPU maximum is published as 64 physical cores, i.e. 128 vCPU at Modal's 2 vCPU per core."
       ]
     },
     {
@@ -488,7 +495,7 @@
       "name": "Vercel Sandbox",
       "website": "https://vercel.com/docs/vercel-sandbox",
       "pricing_url": "https://vercel.com/docs/vercel-sandbox/pricing",
-      "last_verified": "2026-11-30",
+      "last_verified": "2026-12-15",
       "billing": {
         "granularity": "CPU: active time; memory: 1-min increments",
         "minimum_billed_seconds": 60,
@@ -564,8 +571,8 @@
         "https://vercel.com/docs/vercel-sandbox/concepts"
       ],
       "open_questions": [
-        "Rates shown are iad1; other regions differ.",
-        "Each vCPU includes 2 GB memory; sizes are 1 or an even number of vCPUs.",
+        "Active CPU, provisioned memory, data transfer and drive rates shown are iad1 and differ by region; creations and snapshot storage cost the same in every region.",
+        "Each vCPU includes 2 GB memory; sizes are 1 or an even number of vCPUs (2-32, depending on plan).",
         "Drives: $0.05/GB-month storage, $0.0015/GB reads, $0.004/GB writes (iad1; rates vary by region)."
       ]
     },
@@ -574,7 +581,7 @@
       "name": "Cloudflare Sandbox",
       "website": "https://developers.cloudflare.com/sandbox/",
       "pricing_url": "https://developers.cloudflare.com/containers/platform/pricing/",
-      "last_verified": "2026-11-30",
+      "last_verified": "2026-12-15",
       "billing": {
         "granularity": "per 10 ms",
         "minimum_billed_seconds": null,
@@ -651,7 +658,7 @@
       "name": "Sprites (Fly.io)",
       "website": "https://sprites.dev",
       "pricing_url": "https://fly.io/sprites",
-      "last_verified": "2026-11-30",
+      "last_verified": "2026-12-15",
       "billing": {
         "granularity": "usage-metered (page says hourly; docs say per-second)",
         "minimum_billed_seconds": null,
@@ -692,34 +699,43 @@
       "gpu": "Not offered",
       "plans": {
         "free": "$1 trial credit (7 days); Free plan $5 usage/mo once a card is added",
-        "paid_entry": "Pay-as-you-go; monthly plans with included usage (e.g. Hero $100/mo)",
+        "paid_entry": "Pay As You Go ($0/mo, up to 100 Sprites); Team $250/mo incl. $150 usage (up to 2,500 Sprites)",
         "tiers": [
           {
-            "name": "Pay-as-you-go",
+            "name": "Pay As You Go",
             "monthly_fee": 0,
-            "max_concurrent_sandboxes": null,
+            "max_concurrent_sandboxes": 100,
+            "max_concurrent_vcpu": null,
+            "max_session_hours": null
+          },
+          {
+            "name": "Team",
+            "monthly_fee": 250,
+            "max_concurrent_sandboxes": 2500,
             "max_concurrent_vcpu": null,
             "max_session_hours": null
           }
         ],
-        "custom_tier": "Higher plans (Champion and above; prices not published)"
+        "custom_tier": "Enterprise / custom plan (custom limits, committed-spend discounts; prices not published)"
       },
       "platform": {
         "isolation": "microVM",
         "byoc": "No",
         "max_session": "No limit (persistent)",
-        "limits_published": false
+        "limits_published": true
       },
       "sources": [
         "https://fly.io/sprites",
         "https://docs.fly.io/sprites",
         "https://docs.fly.io/sprites/concepts/lifecycle",
-        "https://fly.io/pricing"
+        "https://fly.io/pricing?view=full"
       ],
       "open_questions": [
         "Fixed 8 vCPU / 100 GB per Sprite; memory is platform-managed. CPU and memory are billed on actual use, not allocation; this comparison assumes the stated memory is fully used.",
         "The pricing page says 'billed hourly'; the docs comparison table says 'Per-second'.",
-        "Pay-as-you-go concurrency limits not published (Free plan: up to 3 Sprites; Hero, $100/mo: 100 running, includes 1,200 CPU-hours, 4,800 RAM GB-hours, 150 GB storage; usage above a plan's allowance is billed at standard rates)."
+        "Sprites run on Fly.io's general plans (Free, Pay As You Go, Team); limits are per org: up to 3 Sprites on Free, 100 on Pay As You Go, 2,500 on Team. The former Sprites-only plans (Adventurer through Mythic, e.g. Hero) are no longer sold; existing subscribers keep them.",
+        "Team's $250/mo includes $150 of usage; usage above that is billed at Pay As You Go rates.",
+        "The pricing page's 'Web App' example ($1.05/month) adds cold storage (5 GB × 732 h, $0.10) to CPU, RAM and hot storage ($0.95); this comparison does not model cold storage."
       ]
     }
   ],

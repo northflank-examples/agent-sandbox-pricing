@@ -3,7 +3,7 @@
 E2B provides Firecracker microVM sandboxes for AI agents with an open-source runtime. Compute is billed per second on allocated vCPU and memory; a monthly plan fee sets session length and concurrency limits.
 
 <!-- BEGIN GENERATED: provider:e2b -->
-Last verified: **2026-11-30** · Official pricing: <https://e2b.dev/pricing>
+Last verified: **2026-12-15** · Official pricing: <https://e2b.dev/pricing>
 
 ## At a glance
 
@@ -14,22 +14,22 @@ Last verified: **2026-11-30** · Official pricing: <https://e2b.dev/pricing>
 | CPU | $0.0504 per vCPU-hour |
 | Memory | $0.0162 per GiB-hour |
 | 2 vCPU + 4 GiB sandbox, 1 hour (CPU 25% busy) | $0.1656 |
-| Storage | Included (10 GiB Hobby / 20 GiB Pro) |
+| Storage | Included: 10 GiB default (Hobby) / 20 GiB (Pro); up to 25 GiB / 50 GiB on request at template build |
 | Egress | Not published |
 | GPU | Not listed |
 | Idle billing | Billed while running; paused, killed or timed out = billing stops |
 | Max session | Continuous runtime 1 h (Hobby) / 24 h (Pro); pausing resets it |
-| Free tier / credits | Hobby: one-time $100 credit, 1 h sessions, 10 concurrent |
+| Free tier / credits | Hobby: one-time $100 credit, 1 h sessions, 10 concurrent, up to 8 vCPU / 8 GiB |
 | Paid entry | Pro $150/mo + usage |
 | Isolation | Firecracker microVM |
-| BYOC / self-host | Enterprise (AWS, GCP, Azure); Apache-2.0 runtime can be self-hosted |
+| BYOC / self-host | Enterprise (AWS, GCP, Azure); separately, E2B Embed (Apache-2.0) can be self-hosted on one machine |
 
 ## Published rates (verbatim)
 
-- "1 | Hobby / Pro | $0.000014/s"
-- "Memory (GiB) | Plan | Costs | 1 | Hobby / Pro | $0.0000045/s"
+- "vCPUs Plan Costs 1 Hobby / Pro $0.000014/s"
+- "Memory (GiB) Plan Costs ... 1 Hobby / Pro $0.0000045/s"
 - "You pay per second for compute resources while your sandbox is running."
-- "Example: | 100 sandboxes × 10 hrs = 1,000 hrs ... Usage Cost | $166"
+- "Defaults by template: base 2 vCPU / 512 MiB, code interpreter 2 vCPU / 2 GiB, desktop 8 vCPU / 8 GiB."
 
 ## Plans and limits
 
@@ -52,8 +52,9 @@ Last verified: **2026-11-30** · Official pricing: <https://e2b.dev/pricing>
 
 ## Caveats and open questions
 
-- Default RAM: the pricing page marks 4 GiB as default; the billing docs say '2 vCPU, 512 MiB RAM'.
-- Hobby sizing: the pricing page's Hobby card says "Default sandbox CPU and RAM" (custom CPU/RAM is listed under Pro), while the billing docs give Hobby a max of 8 vCPU / 8 GiB / 10 GiB disk. This comparison applies the billing-docs limits.
+- Max free disk space is 25 GiB (Hobby) / 50 GiB (Pro) per the billing docs; 10 / 20 GiB is the template-build default.
+- Pro sandboxes can go up to 32 vCPU / 32 GiB RAM 'on request'; this comparison applies that as Pro's max.
+- Enterprise concurrency: the pricing page says '$2,000/mo commit, 500 concurrent included'; the billing docs list Enterprise concurrency as '1,100+'.
 - Egress pricing and paused-sandbox storage pricing are not published.
 
 ## Sources
@@ -62,7 +63,6 @@ Last verified: **2026-11-30** · Official pricing: <https://e2b.dev/pricing>
 - <https://docs.e2b.dev/billing>
 - <https://docs.e2b.dev/sandbox/persistence>
 - <https://docs.e2b.dev/byoc>
-- <https://github.com/e2b-dev/runtime>
 <!-- END GENERATED: provider:e2b -->
 
 [← Back to the comparison](../README.md)

@@ -21,7 +21,7 @@ Compute plus disk while running, at list price. Excludes free credits, plan fees
 | --- | --- | --- | --- | --- |
 | [Northflank](../providers/northflank.md) | 2 vCPU / 4 GiB | $0.0667 | $133.32 | Pay-as-you-go (no plan fee) |
 | [Cloudflare Sandbox](../providers/cloudflare.md) | 2 vCPU / 4 GiB | $0.1105 | $221.04 | Workers Paid ($5/mo) |
-| [Sprites (Fly.io)](../providers/sprites.md) | 2 vCPU / 4 GiB (used) | $0.1328 | $265.66 | Pay-as-you-go (no plan fee) ⚠ limits not published |
+| [Sprites (Fly.io)](../providers/sprites.md) | 2 vCPU / 4 GiB (used) | $0.1328 | $265.66 | Team ($250/mo) |
 | [E2B](../providers/e2b.md) | 2 vCPU / 4 GiB | $0.1656 | $331.20 | Pro++ ($1,150/mo) |
 | [Daytona](../providers/daytona.md) | 2 vCPU / 4 GiB | $0.1661 | $332.28 | Enterprise (custom; BYOC) |
 | [Vercel Sandbox](../providers/vercel.md) | 2 vCPU / 4 GiB | $0.2128 | $425.60 | Pro ($20/mo) |

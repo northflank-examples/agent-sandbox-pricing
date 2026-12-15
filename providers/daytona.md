@@ -3,7 +3,7 @@
 Daytona provides container (default), VM, GPU and macOS sandboxes for AI agents. Compute is billed per second on reserved vCPU, memory and disk, with no plan fee; usage limits rise with account top-ups.
 
 <!-- BEGIN GENERATED: provider:daytona -->
-Last verified: **2026-11-30** · Official pricing: <https://www.daytona.io/pricing>
+Last verified: **2026-12-15** · Official pricing: <https://www.daytona.io/pricing>
 
 ## At a glance
 

@@ -3,7 +3,7 @@
 Vercel Sandbox runs Firecracker microVMs on Vercel's infrastructure. CPU is billed only while active (I/O wait is free); provisioned memory is billed for the whole runtime. Each vCPU comes with 2 GB of memory.
 
 <!-- BEGIN GENERATED: provider:vercel -->
-Last verified: **2026-11-30** · Official pricing: <https://vercel.com/docs/vercel-sandbox/pricing>
+Last verified: **2026-12-15** · Official pricing: <https://vercel.com/docs/vercel-sandbox/pricing>
 
 ## At a glance
 
@@ -50,8 +50,8 @@ Last verified: **2026-11-30** · Official pricing: <https://vercel.com/docs/verc
 
 ## Caveats and open questions
 
-- Rates shown are iad1; other regions differ.
-- Each vCPU includes 2 GB memory; sizes are 1 or an even number of vCPUs.
+- Active CPU, provisioned memory, data transfer and drive rates shown are iad1 and differ by region; creations and snapshot storage cost the same in every region.
+- Each vCPU includes 2 GB memory; sizes are 1 or an even number of vCPUs (2-32, depending on plan).
 - Drives: $0.05/GB-month storage, $0.0015/GB reads, $0.004/GB writes (iad1; rates vary by region).
 
 ## Sources
