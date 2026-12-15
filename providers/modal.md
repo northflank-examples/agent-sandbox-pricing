@@ -3,7 +3,7 @@
 Modal Sandboxes run arbitrary code in containers on Modal's serverless platform, under gVisor or a VM runtime. Sandboxes are billed per second on max(request, actual usage), at 3× the Modal Function rate (non-preemptible pricing); Modal quotes CPU per physical core (= 2 vCPU), normalised to per-vCPU here.
 
 <!-- BEGIN GENERATED: provider:modal -->
-Last verified: **2026-11-30** · Official pricing: <https://modal.com/pricing>
+Last verified: **2026-12-15** · Official pricing: <https://modal.com/pricing>
 
 ## At a glance
 
@@ -16,7 +16,7 @@ Last verified: **2026-11-30** · Official pricing: <https://modal.com/pricing>
 | 2 vCPU + 4 GiB sandbox, 1 hour (CPU 25% busy) | $0.2380 |
 | Storage | Volumes $0.09/GiB-mo (1 TiB/mo free) |
 | Egress | $0.04/GiB (1 TiB/mo included on Starter, 10 TiB on Team) |
-| GPU | Standard GPU rates + CPU/RAM: L4 ~$0.80/hr, A100 80GB ~$2.50/hr, H100 ~$3.95/hr |
+| GPU | Standard GPU rates + CPU/RAM: L4 ~$0.74/hr, A100 80GB ~$2.69/hr, H100 SXM5 ~$4.29/hr |
 | Idle billing | Billed while running; optional idle_timeout terminates |
 | Max session | 5 min default, up to 24 h |
 | Free tier / credits | Starter: $30/mo free credits |
@@ -53,6 +53,7 @@ Last verified: **2026-11-30** · Official pricing: <https://modal.com/pricing>
 - Sandbox CPU/RAM rates are 3x Modal Function rates: "Sandboxes are billed at non-preemptible rates of 3x list price."
 - Snapshot pricing not published.
 - Concurrency limits are per workspace container counts (250 Starter / 10,000 Team); sandboxes are containers.
+- CPU maximum is published as 64 physical cores, i.e. 128 vCPU at Modal's 2 vCPU per core.
 
 ## Sources
 

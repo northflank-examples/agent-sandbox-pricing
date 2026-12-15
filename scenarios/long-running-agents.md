@@ -21,7 +21,7 @@ Compute plus disk while running, at list price. Excludes free credits, plan fees
 | --- | --- | --- | --- | --- |
 | [Northflank](../providers/northflank.md) | 2 vCPU / 4 GiB | $0.0667 | $486.62 | Pay-as-you-go (no plan fee) |
 | [Cloudflare Sandbox](../providers/cloudflare.md) | 2 vCPU / 4 GiB | $0.0554 | $404.71 | Workers Paid ($5/mo) |
-| [Sprites (Fly.io)](../providers/sprites.md) | 2 vCPU / 4 GiB (used) | $0.1089 | $794.68 | Pay-as-you-go (no plan fee) ⚠ limits not published |
+| [Sprites (Fly.io)](../providers/sprites.md) | 2 vCPU / 4 GiB (used) | $0.1089 | $794.68 | Pay As You Go (no plan fee) |
 | [Vercel Sandbox](../providers/vercel.md) | 2 vCPU / 4 GiB | $0.1104 | $805.92 | Pro ($20/mo) ⚠ max session 24 h; stop and resume (starts a new session) |
 | [E2B](../providers/e2b.md) | 2 vCPU / 4 GiB | $0.1656 | $1,208.88 | Pro ($150/mo) ⚠ max session 24 h; restart or Enterprise ($2,000/mo minimum commit, 500 concurrent included; multi-day sessions, BYOC) |
 | [Daytona](../providers/daytona.md) | 2 vCPU / 4 GiB | $0.1672 | $1,220.71 | Tier 2 ($25 top-up) (no plan fee) ⚠ above the default max per sandbox (4 vCPU / 8 GiB / 10 GB disk); ask to raise it |

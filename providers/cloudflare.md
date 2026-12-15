@@ -3,7 +3,7 @@
 Cloudflare Sandboxes run on Cloudflare Containers, where each instance is a microVM. CPU is billed on active usage, memory and disk on provisioned size, in 10 ms increments. Requires the Workers Paid plan; Durable Objects and Workers charges apply on top.
 
 <!-- BEGIN GENERATED: provider:cloudflare -->
-Last verified: **2026-11-30** · Official pricing: <https://developers.cloudflare.com/containers/platform/pricing/>
+Last verified: **2026-12-15** · Official pricing: <https://developers.cloudflare.com/containers/platform/pricing/>
 
 ## At a glance
 
