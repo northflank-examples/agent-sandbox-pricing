@@ -60,6 +60,14 @@ case("sprites", "example 'Web App' (CPU+RAM+hot storage)",
      Workload(1, 1800, 2, 1, 3, cpu_utilisation=0.1), 0.23 + 0.66 + 0.06, 0.015)
 
 
+# Uno: "$1.20 per 100 h" after the pool. Sizes consume cloud hours, not vCPU + RAM.
+# https://uno.place/how-it-works/plans/ and https://uno.place/llms.txt
+case("uno", "100 additional cloud hours", Workload(100, 60, 1, 1), 1.20)
+for vcpu, mem, units in [(1, 0.25, 0.25), (1, 0.5, 0.5), (1, 0.75, 1), (2, 0.25, 2), (2, 4, 4), (1, 2.5, 3)]:
+    case("uno", f"{vcpu} vCPU / {mem} GiB: {units} units", Workload(1, 60, vcpu, mem, cpu_utilisation=0.1),
+         0.012 * units, 1e-9)
+
+
 def main() -> int:
     failed = 0
     for pid, desc, w, published, tol in CASES:

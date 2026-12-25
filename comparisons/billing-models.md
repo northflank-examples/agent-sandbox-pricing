@@ -1,6 +1,6 @@
 # Sandbox Billing Models Explained
 
-AI sandbox providers use four different billing models. Comparing headline "per vCPU-hour" rates across them is misleading unless you know which model applies.
+The providers in this comparison use five billing models. Comparing headline "per vCPU-hour" rates across them is misleading unless you know which model applies.
 
 ## 1. Allocated resources
 
@@ -56,6 +56,12 @@ CPU is billed on cumulative CPU time measured by the kernel (`cpu.stat`), and me
 
 - **Suits** bursty, persistent environments that sit idle most of the day.
 - **Hard to predict in advance:** this comparison assumes the full stated memory is used, which is conservative.
+
+## 5. Cloud hours
+
+[Uno Instant VMs](../providers/uno.md) draw from a shared monthly pool. At up to one vCPU, sizes up to 256 MiB use 0.25 units and sizes above 256 through 512 MiB use 0.5 units. Larger sizes use the greater of the allocated vCPU count and memory rounded up to whole GiB. CPU utilisation does not affect that number.
+
+The tables price all units at the optional overage rate for comparison. To find the extra charge for a billing period, multiply **only** the units above the remaining allowance by that rate. Add the subscription fee separately.
 
 ## Which model is cheapest?
 

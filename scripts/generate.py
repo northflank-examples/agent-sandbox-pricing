@@ -77,6 +77,7 @@ MODEL_LABEL = {
     "request_or_usage": "max(request, usage)",
     "active_cpu": "active CPU",
     "usage": "usage",
+    "cloud_hours": "cloud hours",
 }
 
 
@@ -172,11 +173,17 @@ def block_provider(pid: str) -> str:
     p = next(p for p in PROVIDERS if p["id"] == pid)
     c, b = p["compute"], p["billing"]
     w = Workload(1, 60, 2, 4, cpu_utilisation=0.25)
+    if c["model"] == "cloud_hours":
+        prices = [["Additional cloud hour", rate(c["cloud_hour_rate"])]]
+    else:
+        prices = [
+            ["CPU", f"{rate(c['cpu_per_vcpu_hour'])} per vCPU-hour"],
+            ["Memory", f"{rate(c['memory_per_gib_hour'])} per GiB-hour"],
+        ]
     facts = table(["", ""], [
         ["Billing model", MODEL_LABEL[c["model"]]],
         ["Billing unit", b["granularity"]],
-        ["CPU", f"{rate(c['cpu_per_vcpu_hour'])} per vCPU-hour"],
-        ["Memory", f"{rate(c['memory_per_gib_hour'])} per GiB-hour"],
+        *prices,
         ["2 vCPU + 4 GiB sandbox, 1 hour (CPU 25% busy)", money(hourly_cost(p, w), 4)],
         ["Storage", p["storage"]["summary"]],
         ["Egress", p["network"]["egress"]],
@@ -200,6 +207,9 @@ def block_provider(pid: str) -> str:
          for t in p["plans"]["tiers"]]
         + ([[p["plans"]["custom_tier"], "custom", "custom", "custom", "custom"]] if p["plans"].get("custom_tier") else []),
     )
+    if c["model"] == "cloud_hours":
+        pools = [f"{t['name']} {t['included_cloud_hours']:,}" for t in p["plans"]["tiers"]]
+        tiers += "\n\nIncluded cloud hours per month: " + ", ".join(pools) + "."
     scen = table(
         ["Scenario", "Compute total", "Cheapest plan that fits"],
         [[f"[{s['label']}](../scenarios/{s['id']}.md)",

@@ -1,9 +1,9 @@
-# AI Agent Sandbox Pricing Comparison (2026): Northflank, E2B, Daytona, Modal, Vercel, Cloudflare & Sprites
+# AI Agent Sandbox Pricing Comparison (2026): Northflank, E2B, Daytona, Modal, Vercel, Cloudflare, Sprites & Uno
 
 An open, source-linked comparison of what it costs to run **AI agent sandboxes** (isolated environments where agents execute code), covering per-vCPU and per-GiB rates, billing models, idle charges, plan fees, and **total cost for realistic agent workloads**.
 
-- **Prices last verified:** 2026-11-30 (each provider page shows its own verification date)
-- **Providers:** [Northflank](providers/northflank.md) · [E2B](providers/e2b.md) · [Daytona](providers/daytona.md) · [Modal](providers/modal.md) · [Vercel Sandbox](providers/vercel.md) · [Cloudflare Sandbox](providers/cloudflare.md) · [Sprites (Fly.io)](providers/sprites.md)
+- **Verification dates:** see each provider page for the date its prices were checked.
+- **Providers:** [Northflank](providers/northflank.md) · [E2B](providers/e2b.md) · [Daytona](providers/daytona.md) · [Modal](providers/modal.md) · [Vercel Sandbox](providers/vercel.md) · [Cloudflare Sandbox](providers/cloudflare.md) · [Sprites (Fly.io)](providers/sprites.md) · [Uno](providers/uno.md)
 - **Note:** Runloop was removed after it wound down; support for existing customers ended November 13, 2026 ([source](https://docs.runloop.ai/docs/transitions/overview)).
 - **Data:** every number comes from [`data/pricing.json`](data/pricing.json), and every table below is generated from it. Price your own workload in the [web estimator](https://p01--sandbox-pricing-estimator--wdgpv6bn4jz8.code.run) or the [CLI](#estimate-your-own-workload).
 
@@ -22,12 +22,13 @@ An open, source-linked comparison of what it costs to run **AI agent sandboxes**
 
 ## Quick comparison: price per sandbox-hour
 
-List prices for one sandbox with **2 vCPU and 4 GiB RAM**, sorted by the price for a typical agent sandbox (CPU 25% busy). Two price columns are shown because three providers (Vercel, Cloudflare, Sprites) bill CPU only while it's busy. For the others, CPU utilisation doesn't change the price. The *billed size* column shows what you actually pay for when a provider can't sell exactly 2 vCPU / 4 GiB.
+List prices for one sandbox with **2 vCPU and 4 GiB RAM**, with the maintainer first and other providers sorted by the price at 25% CPU utilisation. Two price columns are shown because three providers (Vercel, Cloudflare, Sprites) bill CPU only while it's busy. For the others, CPU utilisation doesn't change the price. The *billed size* column shows what you actually pay for when a provider can't sell exactly 2 vCPU / 4 GiB.
 
 <!-- BEGIN GENERATED: rates -->
 | Provider | CPU / vCPU-hr | RAM / GiB-hr | Billed size for 2 vCPU + 4 GiB | Per hour (CPU 100% busy) | Per hour (CPU 25% busy) | Billing model | Billing unit | Source |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | [Northflank](providers/northflank.md) | $0.01667 | $0.00833 | 2 vCPU / 4 GiB | $0.0667 | $0.0667 | allocated | per second | [pricing](https://northflank.com/pricing) |
+| [Uno (overage)](providers/uno.md) | n/a | n/a | 2 vCPU / 4 GiB | $0.0480 | $0.0480 | cloud hours | cloud hour beyond the monthly pool | [pricing](https://uno.place/how-it-works/plans/) |
 | [Cloudflare Sandbox](providers/cloudflare.md) | $0.072 | $0.009 | 2 vCPU / 4 GiB | $0.1800 | $0.0720 | active CPU | per 10 ms | [pricing](https://developers.cloudflare.com/containers/platform/pricing/) |
 | [Sprites (Fly.io)](providers/sprites.md) | $0.0385 | $0.02187 | 2 vCPU / 4 GiB (used) | $0.1645 | $0.1067 | usage | usage-metered (page says hourly; docs say per-second) | [pricing](https://fly.io/sprites) |
 | [Vercel Sandbox](providers/vercel.md) | $0.128 | $0.0212 | 2 vCPU / 4 GiB | $0.3408 | $0.1488 | active CPU | CPU: active time; memory: 1-min increments | [pricing](https://vercel.com/docs/vercel-sandbox/pricing) |
@@ -38,7 +39,9 @@ List prices for one sandbox with **2 vCPU and 4 GiB RAM**, sorted by the price f
 
 *Billing model:* **allocated** = you pay for the vCPU and RAM reserved for the sandbox, every second it runs, busy or not · **max(request, usage)** = the same, except you pay for actual usage instead if it exceeds the reservation (Modal) · **active CPU** = RAM billed while running, CPU billed only while it is executing · **usage** = only the CPU time and RAM actually consumed. **Bold** billed sizes mean the provider bills more than you asked for, because of fixed plans or a minimum RAM-per-vCPU ratio. See [billing models explained](comparisons/billing-models.md).
 
-*Validation:* the formula reproduces 27 of 27 prices and worked examples published by the vendors themselves, including Northflank's listed plan prices, E2B's calculator, and Vercel's and Sprites' cost examples. CI re-runs these checks ([`scripts/validate.py`](scripts/validate.py)).
+**Cloud hours** combine CPU and RAM in one unit. The Uno row shows the price of usage above the included monthly pool. The [worked example](providers/uno.md) shows how the remaining allowance changes the bill.
+
+*Validation:* the checks cover published prices and worked examples, including Northflank's listed plan prices, E2B's calculator, and Vercel's and Sprites' cost examples. CI re-runs these checks ([`scripts/validate.py`](scripts/validate.py)).
 
 ## Cost by workload
 
@@ -48,6 +51,7 @@ Hourly rates don't answer "what will my bill be?", so here are four standard age
 | Provider | [1,000 × 5 min](scenarios/short-lived-agents.md) | [100 × 1 h](scenarios/100-sandboxes.md) | [1,000 × 2 h](scenarios/large-batch.md) | [10 × 24/7 (month)](scenarios/long-running-agents.md) |
 | --- | --- | --- | --- | --- |
 | [Northflank](providers/northflank.md) | $2.78 | $6.67 | $133.32 | $486.62 |
+| [Uno (overage)](providers/uno.md) | $2.00 | $4.80 | $96.00 | $350.40 |
 | [Cloudflare Sandbox](providers/cloudflare.md) | $4.60 | $7.45 | $221.04 | $404.71 |
 | [Sprites (Fly.io)](providers/sprites.md) | $5.53 | $11.36 | $265.66 | $794.68 |
 | [Vercel Sandbox](providers/vercel.md) | $8.87 | $14.88 | $425.60 | $805.92 |
@@ -63,7 +67,7 @@ Hourly rates don't answer "what will my bill be?", so here are four standard age
 
 **Key takeaways (for these assumptions):**
 
-- **Northflank has the lowest allocated-resource rates** in this comparison ($0.01667/vCPU-hr, $0.00833/GB-hr), so it is the cheapest option in three of the four standard scenarios. In the always-on scenario (CPU 10% busy) Cloudflare is cheaper on compute.
+- **Plan fees and included hours change the comparison.** Northflank prices the 100-agent workload at $6.67 with no plan fee. Uno's $4.80 is the marginal cost if the pool is already exhausted. Its 100 concurrent VMs require at least Plus ($30/month in the Americas), which includes 3,000 cloud hours.
 - **Mostly-idle sandboxes change the order.** Cloudflare bills CPU only while it's busy and has a low memory rate, so at 2 vCPU / 4 GiB it is cheaper than Northflank when the CPU is busy less than about 20% of the time. That comparison excludes Cloudflare's Workers and Durable Objects charges. See the [utilisation sensitivity table](comparisons/pricing-comparison.md#how-cpu-utilisation-changes-the-price).
 - **E2B and Daytona publish identical CPU and RAM rates** ($0.0504/vCPU-hr, $0.0162/GiB-hr). The difference is in plan structure: E2B charges $150–$1,150/mo for concurrency, and Daytona raises limits as you top up credit.
 - **Modal sandboxes cost about 3× Modal Functions** on CPU and RAM. Compare sandbox rates, not the headline Functions rates.
@@ -72,7 +76,7 @@ Hourly rates don't answer "what will my bill be?", so here are four standard age
 
 ## How much do AI agent sandboxes cost?
 
-At list prices, a 2 vCPU / 4 GiB sandbox costs roughly **$0.07–$0.32 per hour** depending on provider (CPU 25% busy). The basic formula is:
+At 25% CPU utilisation, the table above ranges from $0.048 per hour for additional usage on a paid pool to about $0.24 per hour for a 2 vCPU / 4 GiB sandbox. For separate CPU and memory rates, use this formula.
 
 ```
 cost = sandboxes × hours × (vCPU × CPU rate × CPU-billing factor  +  GiB × memory rate  +  disk)
@@ -111,6 +115,7 @@ Full breakdown: [comparisons/hidden-costs.md](comparisons/hidden-costs.md).
 | [Vercel Sandbox](providers/vercel.md) | Hobby: 5 h active CPU, 420 GB-hr memory, 5,000 creations/mo; 45 min sessions; 10 concurrent | Pro $20/mo (credited against usage) | 45 min (Hobby), 24 h (Pro); resets on stop/resume | Memory billed while running; CPU only when busy; stopped = snapshot storage |
 | [Cloudflare Sandbox](providers/cloudflare.md) | Included in Workers Paid: 375 vCPU-min, 25 GiB-hr memory, 200 GB-hr disk/mo | Workers Paid $5/mo + usage | No published max; inactivity timeout up to 6 h | Memory/disk billed while running; CPU only when busy; stops shortly after inactivity unless an inactivity timeout (up to 6 h) is set |
 | [Sprites (Fly.io)](providers/sprites.md) | $1 trial credit (7 days); Free plan $5 usage/mo once a card is added | Pay As You Go ($0/mo, up to 100 Sprites); Team $250/mo incl. $150 usage (up to 2,500 Sprites) | No limit (persistent) | Only billed while running; pauses after ~30 s idle (warm/cold not billed) |
+| [Uno (overage)](providers/uno.md) | 50 cloud hours/month, 10 concurrent Instant VMs, no paid overage | Small $10/mo (Americas) includes 750 cloud hours. Overage is opt-in. | 30 days for explicit Instant VM expiry | Allocated size while running. Instant VMs expire at their TTL. |
 <!-- END GENERATED: plans -->
 
 Storage, egress, GPU, isolation technology and BYOC options are in [comparisons/pricing-comparison.md](comparisons/pricing-comparison.md).
@@ -143,7 +148,7 @@ To deploy it, build the root [`Dockerfile`](Dockerfile) (nginx serving `web/` an
 
 ### What is the cheapest AI agent sandbox provider?
 
-It depends on how busy your sandboxes are. For sandboxes that do real work (CPU more than about 20% busy at 2 vCPU / 4 GiB), **Northflank** has the lowest list price in this comparison: $0.0667/hr for 2 vCPU / 4 GiB. For mostly-idle sandboxes, **Cloudflare Sandbox** can be cheaper on compute because it bills CPU only while active. It also requires the $5/mo Workers Paid plan and adds Durable Objects charges. Check your own numbers with the [estimator](https://p01--sandbox-pricing-estimator--wdgpv6bn4jz8.code.run).
+It depends on utilisation and existing subscriptions. At 2 vCPU / 4 GiB, Northflank costs $0.0667/hr with no plan fee. Cloudflare can cost less at low utilisation, before Workers and Durable Objects charges. Uno charges $0.048/hr for this size beyond a paid plan's included hours. Compare plan fees and concurrency limits alongside the [compute estimate](https://p01--sandbox-pricing-estimator--wdgpv6bn4jz8.code.run).
 
 ### How much does it cost to run 100 AI agents?
 
@@ -151,6 +156,7 @@ Take 100 sandboxes running for one hour at 2 vCPU / 4 GiB with the CPU 25% busy 
 
 <!-- BEGIN GENERATED: answer:100-sandboxes -->
 - Northflank: $6.67
+- Uno (overage): $4.80
 - Cloudflare Sandbox: $7.45
 - Sprites (Fly.io): $11.36
 - Vercel Sandbox: $14.88
@@ -182,6 +188,7 @@ E2B and Daytona don't publish egress pricing.
 ### What's the maximum sandbox session length?
 
 - Northflank: no session limit.
+- Uno Instant VMs allow an explicit expiry of up to 720 hours.
 - E2B: 1 h of continuous runtime on Hobby, 24 h on Pro. Pausing resets it, and paused sandboxes are kept indefinitely.
 - Vercel: 45 min per session on Hobby, 24 h on Pro. Stopping and resuming starts a new session.
 - Modal: 24 h maximum lifetime. Modal recommends filesystem snapshots for longer work.
@@ -208,7 +215,7 @@ Free credits, plan fees (shown separately), persistent storage, snapshots, egres
 ## Methodology and sources
 
 - Rates come only from official vendor pricing pages and docs, linked from each [provider page](providers/). Anything that isn't published is marked **not published**, never assumed to be free.
-- Rates are normalised to **per vCPU-hour** and **per GiB-hour**. Modal's "physical core" is counted as 2 vCPU, as Modal itself states.
+- Separate CPU and RAM rates are normalised to **per vCPU-hour** and **per GiB-hour**. Pooled rates use the vendor’s unit. Modal's "physical core" is counted as 2 vCPU, as Modal itself states.
 - Fixed sizes are respected: you are billed for the cheapest size the provider actually sells that fits the request.
 - Scenario costs assume the sandbox runs for its full duration with the stated CPU utilisation. Active-CPU and usage-billed providers are charged CPU × utilisation. Allocated-resource providers are charged full CPU.
 - Full details, including rounding and known limitations, are in [methodology.md](methodology.md).

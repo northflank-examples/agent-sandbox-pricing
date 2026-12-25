@@ -29,7 +29,9 @@ def workloads() -> list[Workload]:
         [0.05, 0.25, 1.0],         # cpu_utilisation
         [None, 5, 150, 2000],      # concurrency
     )
-    return [Workload(*args) for args in grid]
+    # Cover both sides of the fractional cloud-hour thresholds and non-integral memory.
+    boundaries = [Workload(1, 60, cpu, mem) for cpu in (0.5, 1, 2) for mem in (0.24, 0.26, 0.5, 0.51, 2.5)]
+    return [Workload(*args) for args in grid] + boundaries
 
 
 def main() -> int:

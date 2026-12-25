@@ -5,6 +5,7 @@ const MODEL_LABELS = {
   request_or_usage: "max(request, usage)",
   active_cpu: "Active CPU",
   usage: "Usage",
+  cloud_hours: "Cloud hours (overage)",
 };
 const FIELDS = ["count", "concurrency", "duration", "unit", "vcpu", "memory_gib", "disk_gb", "cpu_utilisation"];
 const DEFAULTS = { count: 100, concurrency: "", duration: 60, unit: 1, vcpu: 2, memory_gib: 4, disk_gb: 10, cpu_utilisation: 25 };
