@@ -15,6 +15,7 @@ On allocated-resource providers, a sandbox that is running but waiting costs the
 | Vercel | Memory billed until timeout (default 5 min); CPU not billed while idle |
 | Cloudflare | Memory/disk billed until the instance stops (shortly after inactivity, or after an inactivity timeout of up to 6 h); CPU not billed while idle |
 | Sprites | Auto-pauses after ~30 s; paused = storage only |
+| Uno | Running time draws from the shared pool regardless of CPU utilisation |
 
 ## 2. Plan fees and concurrency caps
 
@@ -27,6 +28,7 @@ On allocated-resource providers, a sandbox that is running but waiting costs the
 | Daytona | 10 → 100 → 250 → 500 vCPU, unlocked by a linked card + $25 top-up / $500 top-up / $2,000 top-up every 30 days (prepaid credit, not a fee) |
 | Cloudflare | 15,000 concurrent vCPU per account on Workers Paid ($5/mo) |
 | Sprites | 3 Sprites (Free) → 100 (Pay As You Go, no plan fee) → 2,500 (Team, $250/mo incl. $150 usage) → custom |
+| Uno | 10 (Free) → 50 (Small, $10/mo in the Americas) → adjustable safety cap up to 5,000 (Plus and above) |
 
 ## 3. Session length limits
 
@@ -36,6 +38,7 @@ Always-on agents hit these limits first. You can work around them with pause/res
 - **E2B:** 1 h (Hobby) or 24 h (Pro) of *continuous* runtime. Pausing resets the clock, and Enterprise offers multi-day sessions.
 - **Vercel:** 45 min (Hobby) or 24 h (Pro and Enterprise) per session. Stopping and resuming starts a new session.
 - **Modal:** 24 h maximum sandbox lifetime. Modal recommends filesystem snapshots for longer work.
+- **Uno:** explicit expiry up to 720 h for Instant VMs. The guest demo expires after 30 minutes.
 - **No published limit:** Daytona, Cloudflare, Sprites.
 
 ## 4. Forced resource shapes
@@ -56,6 +59,7 @@ Always-on agents hit these limits first. You can work around them with pause/res
 | Vercel | Drives $0.05/GB-mo, plus $0.0015/GB reads and $0.004/GB writes | $0.08/GB-mo, expire after 30 days unused |
 | Cloudflare | Disk billed per GB-second while running | Free during beta |
 | Sprites | ~$0.50/GB-mo hot (awake), ~$0.02/GB-mo cold | Count against storage |
+| Uno | No separate Instant VM disk rate published | No Instant VM backups |
 
 ## 6. Network egress
 
@@ -66,6 +70,7 @@ Always-on agents hit these limits first. You can work around them with pause/res
 | Cloudflare | $0.025/GB NA/EU (1 TB included) |
 | Vercel | 20 GB/mo on Hobby; included in Pro CDN allowance; $0.15/GB Enterprise |
 | Sprites | Not metered today |
+| Uno | Small includes 500 GB, excess rate not published |
 | E2B, Daytona | Not published |
 
 ## 7. Charges outside the sandbox

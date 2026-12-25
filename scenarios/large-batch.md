@@ -20,6 +20,7 @@ Compute plus disk while running, at list price. Excludes free credits, plan fees
 | Provider | Billed size | Per sandbox-hour | Compute total | Cheapest plan that fits |
 | --- | --- | --- | --- | --- |
 | [Northflank](../providers/northflank.md) | 2 vCPU / 4 GiB | $0.0667 | $133.32 | Pay-as-you-go (no plan fee) |
+| [Uno (overage)](../providers/uno.md) | 2 vCPU / 4 GiB | $0.0480 | $96.00 | Plus ($30/mo) |
 | [Cloudflare Sandbox](../providers/cloudflare.md) | 2 vCPU / 4 GiB | $0.1105 | $221.04 | Workers Paid ($5/mo) |
 | [Sprites (Fly.io)](../providers/sprites.md) | 2 vCPU / 4 GiB (used) | $0.1328 | $265.66 | Team ($250/mo) |
 | [E2B](../providers/e2b.md) | 2 vCPU / 4 GiB | $0.1656 | $331.20 | Pro++ ($1,150/mo) |

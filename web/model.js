@@ -3,6 +3,7 @@
 
 function requestedSize(p, w) {
   const c = p.compute;
+  if (c.model === "cloud_hours") return [Math.ceil(w.vcpu), Math.max(0.25, w.memory_gib)];
   if (c.fixed_sizes && c.fixed_sizes.length) {
     const fits = c.fixed_sizes.filter((s) => s.vcpu >= w.vcpu && s.memory_gib >= w.memory_gib);
     if (!fits.length) return null;
@@ -41,10 +42,15 @@ export function billedSize(p, w) {
 
 export function hourlyCost(p, w) {
   const c = p.compute;
-  if (c.cpu_per_vcpu_hour == null || c.memory_per_gib_hour == null) return null;
   const size = billedSize(p, w);
   if (!size) return null;
   let [vcpu, mem] = size;
+  if (c.model === "cloud_hours") {
+    let units = Math.max(vcpu, Math.ceil(mem));
+    if (vcpu <= 1 && mem <= 0.5) units = mem <= 0.25 ? 0.25 : 0.5;
+    return units * c.cloud_hour_rate;
+  }
+  if (c.cpu_per_vcpu_hour == null || c.memory_per_gib_hour == null) return null;
   if (c.model === "active_cpu" || c.model === "usage") vcpu *= w.cpu_utilisation;
   const disk = Math.max(0, w.disk_gb - (c.disk_free_gb || 0));
   return vcpu * c.cpu_per_vcpu_hour + mem * c.memory_per_gib_hour + disk * (c.disk_per_gb_hour || 0);

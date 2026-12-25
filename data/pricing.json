@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "last_updated": "2026-12-15",
+  "last_updated": "2026-12-25",
   "currency": "USD",
   "notes": [
     "All rates are list prices for the default/US region, taken from official vendor pages on the date in each provider's last_verified field.",
@@ -736,6 +736,101 @@
         "Sprites run on Fly.io's general plans (Free, Pay As You Go, Team); limits are per org: up to 3 Sprites on Free, 100 on Pay As You Go, 2,500 on Team. The former Sprites-only plans (Adventurer through Mythic, e.g. Hero) are no longer sold; existing subscribers keep them.",
         "Team's $250/mo includes $150 of usage; usage above that is billed at Pay As You Go rates.",
         "The pricing page's 'Web App' example ($1.05/month) adds cold storage (5 GB × 732 h, $0.10) to CPU, RAM and hot storage ($0.95); this comparison does not model cold storage."
+      ]
+    },
+    {
+      "id": "uno",
+      "name": "Uno (overage)",
+      "website": "https://uno.place/",
+      "pricing_url": "https://uno.place/how-it-works/plans/",
+      "last_verified": "2026-12-25",
+      "billing": {
+        "granularity": "cloud hour beyond the monthly pool",
+        "minimum_billed_seconds": null,
+        "idle": "Allocated size while running. Instant VMs expire at their TTL."
+      },
+      "compute": {
+        "model": "cloud_hours",
+        "cloud_hour_rate": 0.012,
+        "cpu_per_vcpu_hour": null,
+        "memory_per_gib_hour": null,
+        "disk_per_gb_hour": null,
+        "disk_free_gb": null,
+        "min_memory_gib_per_vcpu": null,
+        "per_sandbox_fee": null,
+        "raw_quotes": [
+          "Enable pay-as-you-go at $0.012 / cloud hour ($1.20 per 100 h).",
+          "Fractional VMs from 256 MB (0.25 CU) and 512 MB (0.50 CU).",
+          "max(vcpu, ceil(ram_mb / 1024))"
+        ]
+      },
+      "storage": {
+        "summary": "Ephemeral disk. No separate Instant VM disk rate published.",
+        "persistent_per_gb_month": null,
+        "snapshot_per_gb_month": null
+      },
+      "network": {
+        "egress": "Small includes 500 GB. Excess rate not published.",
+        "egress_per_gb": null
+      },
+      "gpu": "Not published",
+      "plans": {
+        "free": "50 cloud hours/month, 10 concurrent Instant VMs, no paid overage",
+        "paid_entry": "Small $10/mo (Americas) includes 750 cloud hours. Overage is opt-in.",
+        "tiers": [
+          {
+            "name": "Small",
+            "monthly_fee": 10,
+            "max_concurrent_sandboxes": 50,
+            "max_concurrent_vcpu": null,
+            "max_session_hours": 720,
+            "included_cloud_hours": 750
+          },
+          {
+            "name": "Plus",
+            "monthly_fee": 30,
+            "max_concurrent_sandboxes": 5000,
+            "max_concurrent_vcpu": null,
+            "max_session_hours": 720,
+            "included_cloud_hours": 3000
+          },
+          {
+            "name": "Pro",
+            "monthly_fee": 90,
+            "max_concurrent_sandboxes": 5000,
+            "max_concurrent_vcpu": null,
+            "max_session_hours": 720,
+            "included_cloud_hours": 12000
+          },
+          {
+            "name": "Max",
+            "monthly_fee": 200,
+            "max_concurrent_sandboxes": 5000,
+            "max_concurrent_vcpu": null,
+            "max_session_hours": 720,
+            "included_cloud_hours": 36000
+          }
+        ],
+        "session_fallback": "restart or use a persistent VM"
+      },
+      "platform": {
+        "isolation": "Firecracker microVM",
+        "byoc": "Not published",
+        "max_session": "30 days for explicit Instant VM expiry",
+        "limits_published": true
+      },
+      "open_questions": [
+        "The table prices **additional** usage after the pool is exhausted. It excludes the subscription and all included hours. Free cannot buy overage, so plan selection starts at Small. Rates use the Americas catalog. A US exit IP does not imply US compute residency.",
+        "The monthly pool is shared with persistent VMs. Always-On reservations reduce the available balance. The guest demo has a separate 30-minute lifetime with no outbound network.",
+        "Plus, Pro and Max have no plan concurrency cap. The table shows the highest configurable account safety limit (5,000). The default is 100. Bursts must have budget for at least 15 minutes.",
+        "The API caps explicit expiry at 2,592,000 seconds. Persistent Always-On sizes are not documented as hard limits for Instant VMs. Confirm large shapes and disk availability before provisioning.",
+        "A separate per-start fee, minimum billing increment and excess traffic price could not be verified and are excluded."
+      ],
+      "sources": [
+        "https://uno.place/how-it-works/plans/",
+        "https://uno.place/llms.txt",
+        "https://console.uno.place/api/v1/box-plans?audience=us",
+        "https://console.uno.place/api/v1/openapi.json"
       ]
     }
   ],

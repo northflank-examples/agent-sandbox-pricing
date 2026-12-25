@@ -5,6 +5,7 @@ Billing models (see comparisons/billing-models.md):
   allocated         - pay for reserved vCPU and memory for the whole runtime
   request_or_usage  - pay for max(reserved, actually used); priced as allocated here
   active_cpu        - pay for memory for the whole runtime, CPU only while busy
+  cloud_hours       - pay for the larger of vCPU and rounded-up GiB, with small VM exceptions
   usage             - pay for CPU time and memory actually consumed
 
 Providers that only sell fixed sizes list them under compute.fixed_sizes; the
@@ -21,6 +22,7 @@ pick_tier(); free credits, egress and persistent storage are excluded.
 from __future__ import annotations
 
 import json
+import math
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -56,6 +58,9 @@ class Workload:
 
 def _requested_size(p: dict, w: Workload) -> tuple[float, float] | None:
     c = p["compute"]
+    if c["model"] == "cloud_hours":
+        # The API accepts whole vCPUs and at least 256 MiB of memory.
+        return math.ceil(w.vcpu), max(0.25, w.memory_gib)
     if c.get("fixed_sizes"):
         fits = [s for s in c["fixed_sizes"] if s["vcpu"] >= w.vcpu and s["memory_gib"] >= w.memory_gib]
         if not fits:
@@ -105,12 +110,17 @@ def billed_size(p: dict, w: Workload) -> tuple[float, float] | None:
 def hourly_cost(p: dict, w: Workload) -> float | None:
     """Compute cost of one sandbox for one hour of wall-clock runtime."""
     c = p["compute"]
-    if c["cpu_per_vcpu_hour"] is None or c["memory_per_gib_hour"] is None:
-        return None
     size = billed_size(p, w)
     if size is None:
         return None
     billed_vcpu, billed_mem = size
+    if c["model"] == "cloud_hours":
+        units = max(billed_vcpu, math.ceil(billed_mem))
+        if billed_vcpu <= 1 and billed_mem <= 0.5:
+            units = 0.25 if billed_mem <= 0.25 else 0.5
+        return units * c["cloud_hour_rate"]
+    if c["cpu_per_vcpu_hour"] is None or c["memory_per_gib_hour"] is None:
+        return None
     if c["model"] in ("active_cpu", "usage"):
         billed_vcpu = billed_vcpu * w.cpu_utilisation
     billed_disk = max(0.0, w.disk_gb - (c.get("disk_free_gb") or 0))
